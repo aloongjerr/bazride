@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use AbdulmajeedJamaan\FilamentTranslatableTabs\TranslatableTabs;
+use App\Enums\LocaleEnum;
 use Filament\Notifications\Livewire\Notifications;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\VerticalAlignment;
@@ -35,14 +36,8 @@ class AppServiceProvider extends ServiceProvider
     protected function bootTranslatableTabs():void
     {
         TranslatableTabs::configureUsing(function (TranslatableTabs $component) {
-           $component->locales([
-               'en',
-               'ms'
-           ])
-           ->localesLabels([
-               'en' => 'English',
-               'ms' => 'Bahasa Malaysia',
-           ]);
+           $component->locales(fn() => array_column(LocaleEnum::cases(), 'value'))
+           ->localesLabels(fn() => collect(LocaleEnum::cases())->mapWithKeys(fn(LocaleEnum $locale) => [$locale->value => $locale->getLabel()]));
         });
     }
 

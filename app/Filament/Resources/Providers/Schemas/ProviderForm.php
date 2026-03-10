@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Providers\Schemas;
 
-use App\Enums\ProviderType;
+use App\Enums\ProviderTypeEnum;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -21,10 +21,10 @@ class ProviderForm
                     ->columnSpanFull(),
                 TextInput::make('business_ssm'),
                 ToggleButtons::make('type')
-                    ->options(ProviderType::class)
+                    ->options(ProviderTypeEnum::class)
                     ->inline()
                     ->grouped()
-                ->default(ProviderType::INDIVIDUAL),
+                ->default(ProviderTypeEnum::INDIVIDUAL),
                 Textarea::make('business_address')
                     ->rows(3)
                     ->columnSpanFull(),

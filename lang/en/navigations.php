@@ -2,6 +2,7 @@
 
 return [
     'groups' => [
-        'configurations' => 'Configurations',
+        'application' => 'Application',
+        'services' => 'Services',
     ]
 ];

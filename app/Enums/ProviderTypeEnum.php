@@ -11,7 +11,7 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 
-enum ProviderType: string implements HasLabel, HasIcon, HasDescription
+enum ProviderTypeEnum: string implements HasLabel, HasIcon, HasDescription
 {
     case INDIVIDUAL = 'individual';
     case ORGANISATION = 'organisation';

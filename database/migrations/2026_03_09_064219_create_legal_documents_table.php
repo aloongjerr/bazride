@@ -1,11 +1,11 @@
 <?php
 
+use App\Enums\LegalDocumentEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,14 +13,13 @@ return new class extends Migration
     {
         Schema::create('legal_documents', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('slug');
-            $table->text('content')->nullable();
+            $table->enum('name', LegalDocumentEnum::cases());
+            $table->json('content')->nullable();
             $table->dateTime('started_at');
-            $table->dateTime('expired_at')->nullable();
+            $table->softDeletes();
             $table->timestamps();
 
-            $table->unique(['slug', 'started_at']);
+            $table->unique(['name', 'started_at']);
         });
     }
 
