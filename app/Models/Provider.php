@@ -6,6 +6,7 @@ use App\Enums\MalaysiaStateEnum;
 use App\Enums\ProviderTypeEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property MalaysiaStateEnum $state
@@ -40,5 +41,15 @@ class Provider extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function destinations(): HasMany
+    {
+        return $this->hasMany(Destination::class);
+    }
+
+    public function fetch_areas(): HasMany
+    {
+        return $this->hasMany(FetchArea::class);
     }
 }
