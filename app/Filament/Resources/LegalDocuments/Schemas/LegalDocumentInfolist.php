@@ -4,7 +4,7 @@ namespace App\Filament\Resources\LegalDocuments\Schemas;
 
 use Filament\Schemas\Schema;
 
-class LegalDocumentsInfolist
+class LegalDocumentInfolist
 {
     public static function configure(Schema $schema): Schema
     {

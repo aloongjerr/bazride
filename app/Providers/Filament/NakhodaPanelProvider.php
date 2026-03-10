@@ -17,7 +17,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -26,8 +25,6 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
-use Jeffgreco13\FilamentBreezy\Middleware\MustTwoFactor;
-use Jeffgreco13\FilamentBreezy\Pages\TwoFactorPage;
 
 class NakhodaPanelProvider extends PanelProvider
 {
@@ -65,7 +62,6 @@ class NakhodaPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -99,7 +95,7 @@ class NakhodaPanelProvider extends PanelProvider
                     ->emailVerification()
                     ->themeToggle(),
                 FilamentShieldPlugin::make()
-                    ->navigationSort(2),
+                    ->navigationSort(92),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)

@@ -2,6 +2,6 @@
 
 return [
     'groups' => [
-        'configurations' => 'Konfigurasi',
+        'application' => 'Aplikasi',
     ]
 ];

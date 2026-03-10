@@ -5,7 +5,8 @@ return [
         'label' => 'Legal Document',
         'label_plural' => 'Legal Documents',
         'name' => 'Nama',
-        'content' => 'Kandungan'
+        'content' => 'Kandungan',
+        'started_at' => 'Tarikh kuatkuasa',
     ],
     'providers' => [
         'type' => 'Jenis Akaun',

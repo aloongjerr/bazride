@@ -2,13 +2,13 @@
 
 namespace App\Filament\Resources\LegalDocuments\Pages;
 
-use App\Filament\Resources\LegalDocuments\LegalDocumentsResource;
+use App\Filament\Resources\LegalDocuments\LegalDocumentResource;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
-class ViewLegalDocuments extends ViewRecord
+class ViewLegalDocument extends ViewRecord
 {
-    protected static string $resource = LegalDocumentsResource::class;
+    protected static string $resource = LegalDocumentResource::class;
 
     protected function getHeaderActions(): array
     {

@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Enums;
+
+use Filament\Support\Contracts\HasLabel;
+use Illuminate\Contracts\Support\Htmlable;
+
+enum LegalDocumentEnum: string implements HasLabel
+{
+    case TERMS_FOR_PROVIDER = 'terms_for_providers';
+    case TERMS_FOR_USERS = 'terms_for_users';
+    case PRIVACY_POLICY = 'privacy_policy';
+    case COOKIE_POLICY = 'cookie_policy';
+    case ACCEPTABLE_USE_POLICY = 'acceptable_use_policy';
+    case DATA_PROCESSING_AGREEMENT = 'data_processing_agreement';
+    case SERVICE_LEVEL_AGREEMENT = 'service_level_agreement';
+    case COPYRIGHT_POLICY = 'copyright_policy';
+
+    public function getLabel(): string|Htmlable|null
+    {
+        return match ($this) {
+            self::TERMS_FOR_PROVIDER => 'Terms for Providers',
+            self::TERMS_FOR_USERS => 'Terms for Users',
+            self::PRIVACY_POLICY => 'Privacy Policy',
+            self::COOKIE_POLICY => 'Cookie Policy',
+            self::ACCEPTABLE_USE_POLICY => 'Acceptable Use Policy (AUP)',
+            self::DATA_PROCESSING_AGREEMENT => 'Data Processing Agreement (DPA)',
+            self::SERVICE_LEVEL_AGREEMENT => 'Service Level Agreement (SLA)',
+            self::COPYRIGHT_POLICY => 'Copyright Policy',
+        };
+    }
+}

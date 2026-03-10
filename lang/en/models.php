@@ -5,7 +5,8 @@ return [
         'label' => 'Legal Document',
         'label_plural' => 'Legal Documents',
         'name' => 'Name',
-        'content' => 'Content'
+        'content' => 'Content',
+        'started_at' => 'Effective Date',
     ],
     'providers' => [
         'type' => 'Provider Account Type',

@@ -1,43 +1,45 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Policies;
 
+use Illuminate\Foundation\Auth\User as AuthUser;
 use App\Models\Role;
-use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class RolePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(User $user): bool
+    public function viewAny(AuthUser $authUser): bool
     {
-        return $user->hasPermissionTo('ViewAny:Role');
+        return $authUser->can('ViewAny:Role');
     }
 
-    public function view(User $user, Role $role): bool
+    public function view(AuthUser $authUser, Role $role): bool
     {
-        return $user->hasPermissionTo('View:Role');
+        return $authUser->can('View:Role');
     }
 
-    public function create(User $user): bool
+    public function create(AuthUser $authUser): bool
     {
-        return $user->hasPermissionTo('Create:Role');
+        return $authUser->can('Create:Role');
     }
 
-    public function update(User $user, Role $role): bool
+    public function update(AuthUser $authUser, Role $role): bool
     {
-        return $user->hasPermissionTo('Update:Role');
+        return $authUser->can('Update:Role');
     }
 
-    public function delete(User $user, Role $role): bool
+    public function delete(AuthUser $authUser, Role $role): bool
     {
-        return $user->hasPermissionTo('Delete:Role');
+        return $authUser->can('Delete:Role');
     }
 
-    public function deleteAny(User $user): bool
+    public function deleteAny(AuthUser $authUser): bool
     {
-        return $user->hasPermissionTo('DeleteAny:RoleEnum');
+        return $authUser->can('DeleteAny:Role');
     }
 
 }
