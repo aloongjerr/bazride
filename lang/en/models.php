@@ -7,6 +7,7 @@ return [
         'name' => 'Name',
         'content' => 'Content',
         'started_at' => 'Effective Date',
+        'deleted_at' => 'Until',
     ],
     'providers' => [
         'type' => 'Provider Account Type',
