@@ -1,0 +1,17 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/Provider/**/*';
+@source '../../../../resources/views/filament/provider/**/*';
+@source '../../../../resources/views/vendor/**/*';
+
+.fi-main {
+    @apply pb-8;
+}
+
+.flag-icon-switcher {
+    @apply w-8 h-8;
+}
+
+.text-info {
+    @apply text-sky-600 dark:text-sky-400;
+}

@@ -28,6 +28,12 @@ return [
     |
     */
 
+    'bootable_disks' => [
+        'assets',
+        'json_data',
+        'public',
+    ],
+
     'disks' => [
 
         'local' => [

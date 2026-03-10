@@ -21,6 +21,10 @@ return new class extends Migration
             $table->unsignedInteger('postcode');
             $table->string('city');
             $table->string('state');
+            $table->string('phone');
+            $table->string('fax')->nullable();
+            $table->string('website')->nullable();
+            $table->boolean('tnc_accepted')->default(false);
             $table->timestamps();
         });
     }

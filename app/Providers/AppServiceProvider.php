@@ -2,6 +2,15 @@
 
 namespace App\Providers;
 
+use AbdulmajeedJamaan\FilamentTranslatableTabs\TranslatableTabs;
+use Filament\Notifications\Livewire\Notifications;
+use Filament\Support\Enums\Alignment;
+use Filament\Support\Enums\VerticalAlignment;
+use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->registerConfigurations();
+        $this->registerRenderHooks();
     }
 
     /**
@@ -19,6 +29,60 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->bootTranslatableTabs();
+    }
+
+    protected function bootTranslatableTabs():void
+    {
+        TranslatableTabs::configureUsing(function (TranslatableTabs $component) {
+           $component->locales([
+               'en',
+               'ms'
+           ])
+           ->localesLabels([
+               'en' => 'English',
+               'ms' => 'Bahasa Malaysia',
+           ]);
+        });
+    }
+
+    protected function registerRenderHooks(): void
+    {
+        $this->renderHookFavicon();
+    }
+
+    private function renderHookFavicon(): void
+    {
+        $storage = Storage::disk('assets');
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::HEAD_END,
+            fn (): View => view('extra.favicons', ['storage' => $storage])
+        );
+    }
+
+    protected function registerConfigurations(): void
+    {
+        $this->registerFilesystemDisks();
+        $this->registerDefaultFilamentComponents();
+
+    }
+
+    private function registerDefaultFilamentComponents(): void
+    {
+        Notifications::alignment(Alignment::End);
+        Notifications::verticalAlignment(VerticalAlignment::End);
+
+    }
+
+    private function registerFilesystemDisks(): void
+    {
+        $bootableDisks = config('filesystems.bootable_disks');
+        $appUrl = config('app.url');
+        foreach ($bootableDisks as $disk) {
+            $diskConfig = config('filesystems.disks.' . $disk);
+            $diskUrl = str($diskConfig['url'])->replace($appUrl, request()->schemeAndHttpHost());
+            Config::set('filesystems.disks.' . $disk . '.url', $diskUrl->value());
+        }
     }
 }
