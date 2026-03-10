@@ -21,8 +21,23 @@ class UserResource extends Resource
     protected static ?string $model = User::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
-
+    protected static ?int $navigationSort = 1;
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getModelLabel(): string
+    {
+        return __('models.users.label');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('models.users.label_plural');
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return __('filament-shield::filament-shield.nav.group');
+    }
 
     public static function form(Schema $schema): Schema
     {

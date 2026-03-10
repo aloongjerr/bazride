@@ -4,7 +4,13 @@ namespace App\Providers\Filament;
 
 use App\Facades\Bazride;
 use App\Filament\Provider\Pages\Auth\ProviderRegister;
-use App\Http\Middleware\Provider\VerifyProviderInformation;
+use App\Http\Middleware\Provider\PendingInformation;
+use App\Http\Middleware\Provider\PendingTncAcceptance;
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
+use Caresome\FilamentAuthDesigner\Data\AuthPageConfig;
+use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
+use CraftForge\FilamentLanguageSwitcher\FilamentLanguageSwitcherPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -20,11 +26,13 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Jeffgreco13\FilamentBreezy\BreezyCore;
 
 class ProviderPanelProvider extends PanelProvider
 {
-    CONST ROLE_NAME = 'provider';
+    const ROLE_NAME = 'provider';
 
     public function panel(Panel $panel): Panel
     {
@@ -32,6 +40,11 @@ class ProviderPanelProvider extends PanelProvider
             ->id('provider')
             ->domain(Bazride::generateSubDomain('provider'))
             ->path('')
+            ->viteTheme('resources/css/filament/provider/theme.css')
+            ->font('Poppins')
+            ->brandLogo(Storage::disk('assets')->url('logo/logo-light.png'))
+            ->darkModeBrandLogo(Storage::disk('assets')->url('logo/logo-dark.png'))
+            ->brandLogoHeight('2rem')
             ->authGuard('web')
             ->login()
             ->registration(ProviderRegister::class)
@@ -39,7 +52,12 @@ class ProviderPanelProvider extends PanelProvider
             ->emailVerification()
             ->emailChangeVerification()
             ->colors([
-                'primary' => Color::Amber,
+                'danger' => Color::Rose,
+                'gray' => Color::Gray,
+                'info' => Color::Sky,
+                'primary' => Color::Teal,
+                'success' => Color::Green,
+                'warning' => Color::Amber,
             ])
             ->discoverResources(in: app_path('Filament/Provider/Resources'), for: 'App\Filament\Provider\Resources')
             ->discoverPages(in: app_path('Filament/Provider/Pages'), for: 'App\Filament\Provider\Pages')
@@ -49,7 +67,6 @@ class ProviderPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Provider/Widgets'), for: 'App\Filament\Provider\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -64,7 +81,35 @@ class ProviderPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-                VerifyProviderInformation::class
+                PendingInformation::class,
+            ])
+            ->plugins([
+                FilamentLanguageSwitcherPlugin::make()
+                    ->locales([
+                        ['code' => 'en', 'name' => 'English', 'flag' => 'gb'],
+                        ['code' => 'ms', 'name' => 'Bahasa Malaysia', 'flag' => 'my'],
+                    ])
+                    ->showOnAuthPages(),
+                AuthDesignerPlugin::make()
+//                    TODO: Should fetch media from setting.
+                    ->defaults(fn(AuthPageConfig $config) => $config
+                        ->media(Storage::disk('public')->url('temp/provider-login.jpg'), 'BazRide.com')
+                        ->mediaPosition(MediaPosition::Cover)
+                        ->blur(6))
+                    ->login()
+                    ->registration(fn(AuthPageConfig $config) => $config
+                        ->usingPage(ProviderRegister::class))
+                    ->passwordReset()
+                    ->emailVerification()
+                    ->themeToggle(),
+                FilamentShieldPlugin::make(),
+                BreezyCore::make()
+                    ->myProfile(
+                        hasAvatars: true, // Enables the avatar upload form component (default = false)
+                        slug: 'profile' // Sets the slug for the profile page (default = 'my-profile')
+                    )
+                    ->enableTwoFactorAuthentication()
+                    ->enableBrowserSessions()
             ])
             ->unsavedChangesAlerts();
     }
