@@ -39,6 +39,20 @@ enum LegalDocumentEnum: string implements HasLabel
     public function getLink(): string|Htmlable|null
     {
         // TODO: Bind link url for legal document.
-        return new HtmlString("<a href='#' target='_blank'>{$this->getLabel()}</a>");
+        return new HtmlString("<a href='{$this->getUrl()}' target='_blank'>{$this->getLabel()}</a>");
+    }
+
+    public function getUrl(): string
+    {
+        return match ($this) {
+            self::TERMS_FOR_PROVIDER => '/terms/provider',
+            self::TERMS_FOR_USERS => '/terms/user',
+            self::PRIVACY_POLICY => '/terms/policy',
+            self::COOKIE_POLICY => '/terms/cookie',
+            self::ACCEPTABLE_USE_POLICY => '/terms/use_policy',
+            self::DATA_PROCESSING_AGREEMENT => '/terms/processing_agreement',
+            self::SERVICE_LEVEL_AGREEMENT => '/terms/service_level',
+            self::COPYRIGHT_POLICY => '/terms/copyright',
+        };
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Provider\Pages\Auth;
 
+use App\Enums\LegalDocumentEnum;
 use App\Enums\MalaysiaStateEnum;
 use App\Enums\ProviderTypeEnum;
 use App\Models\User;
@@ -211,10 +212,9 @@ class ProviderInformationRegister extends Page implements HasSchemas
 
     public function getTncAcceptanceComponent()
     {
-        // Todo: Corrent he link to the tnc page for provider.
         return Text::make(fn() => new HtmlString(__('pages.provider_information_register.form.tnc_acceptance', [
-            'terms_providers_link' => '#',
-            'terms_providers_title' => 'Tnc Title'
+            'terms_providers_link' => LegalDocumentEnum::TERMS_FOR_PROVIDER->getUrl(),
+            'terms_providers_title' => LegalDocumentEnum::TERMS_FOR_PROVIDER->getLabel()
         ])))
             ->columnSpanFull();
     }

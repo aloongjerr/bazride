@@ -10,6 +10,8 @@ return [
         'deleted_at' => 'Until',
     ],
     'providers' => [
+        'label' => 'Provider',
+        'label_plural' => 'Providers',
         'type' => 'Provider Account Type',
         'business_name' => 'Business Name',
         'ssm' => 'SSM No.',
