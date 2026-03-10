@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use App\Enums\MalaysiaState;
-use App\Enums\ProviderType;
+use App\Enums\MalaysiaStateEnum;
+use App\Enums\ProviderTypeEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property MalaysiaState $state
+ * @property MalaysiaStateEnum $state
  */
 class Provider extends Model
 {
@@ -29,10 +29,10 @@ class Provider extends Model
     protected function casts(): array
     {
         return [
-            'type' => ProviderType::class,
+            'type' => ProviderTypeEnum::class,
             'password' => 'hashed',
             'postcode' => 'integer',
-            'state' => MalaysiaState::class,
+            'state' => MalaysiaStateEnum::class,
             'tnc_accepted' => 'boolean',
         ];
     }

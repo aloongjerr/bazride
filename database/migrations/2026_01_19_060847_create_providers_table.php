@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('providers', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnUpdate()->cascadeOnDelete();
-            $table->enum('type', \App\Enums\ProviderType::cases())->default(\App\Enums\ProviderType::INDIVIDUAL);
+            $table->enum('type', \App\Enums\ProviderTypeEnum::cases())->default(\App\Enums\ProviderTypeEnum::INDIVIDUAL);
             $table->string('business_name');
             $table->string('ssm')->unique()->nullable();
             $table->text('address');

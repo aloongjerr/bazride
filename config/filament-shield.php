@@ -126,7 +126,7 @@ return [
             'delete', 'deleteAny',
 //            'restore', 'restoreAny',
 //            'forceDelete', 'forceDeleteAny',
-            'reorder',
+//            'reorder',
         ],
         'single_parameter_methods' => [
             'viewAny',
@@ -175,6 +175,15 @@ return [
                 'update',
                 'delete',
             ],
+            \App\Filament\Resources\LegalDocuments\LegalDocumentResource::class => [
+                'viewAny',
+                'view',
+                'create',
+                'update',
+                'delete', 'deleteAny',
+                'restore', 'restoreAny',
+                'forceDelete', 'forceDeleteAny',
+            ],
         ],
         'exclude' => [
             //
@@ -198,6 +207,7 @@ return [
         'exclude' => [
             \Filament\Pages\Dashboard::class,
             \Jeffgreco13\FilamentBreezy\Pages\MyProfilePage::class,
+            \App\Filament\Provider\Pages\Auth\ProviderInformationRegister::class
         ],
     ],
 

@@ -2,8 +2,9 @@
 
 namespace App\Filament\Provider\Pages\Auth;
 
-use App\Enums\MalaysiaState;
-use App\Enums\ProviderType;
+use App\Enums\LegalDocumentEnum;
+use App\Enums\MalaysiaStateEnum;
+use App\Enums\ProviderTypeEnum;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -98,14 +99,14 @@ class ProviderInformationRegister extends Page implements HasSchemas
         return [
             Select::make('type')
                 ->label('models.providers.type')
-                ->default(ProviderType::INDIVIDUAL)
+                ->default(ProviderTypeEnum::INDIVIDUAL)
                 ->translateLabel()
-                ->options(ProviderType::class)
+                ->options(ProviderTypeEnum::class)
                 ->live()
                 ->required()
                 ->columnSpanFull(),
             Text::make(function (Get $get) {
-                /** @var ProviderType $type */
+                /** @var ProviderTypeEnum $type */
                 $type = $get('type');
                 return $type?->getDescription();
             })
@@ -130,7 +131,7 @@ class ProviderInformationRegister extends Page implements HasSchemas
             ->label('models.providers.ssm')
             ->translateLabel()
             ->placeholder('1234567-X')
-            ->required(fn(Get $get) => $get('type') !== null && $get('type') === ProviderType::ORGANISATION);
+            ->required(fn(Get $get) => $get('type') !== null && $get('type') === ProviderTypeEnum::ORGANISATION);
     }
 
     protected function getBusinessAddressFormComponent(): array
@@ -171,7 +172,7 @@ class ProviderInformationRegister extends Page implements HasSchemas
                 Select::make('state')
                     ->label('models.providers.state')
                     ->translateLabel()
-                    ->options(MalaysiaState::class)
+                    ->options(MalaysiaStateEnum::class)
                     ->placeholder(__('models.providers.state'))
                     ->required()
                     ->columnSpanFull(),
@@ -211,10 +212,9 @@ class ProviderInformationRegister extends Page implements HasSchemas
 
     public function getTncAcceptanceComponent()
     {
-        // Todo: Corrent he link to the tnc page for provider.
         return Text::make(fn() => new HtmlString(__('pages.provider_information_register.form.tnc_acceptance', [
-            'terms_providers_link' => '#',
-            'terms_providers_title' => 'Tnc Title'
+            'terms_providers_link' => LegalDocumentEnum::TERMS_FOR_PROVIDER->getUrl(),
+            'terms_providers_title' => LegalDocumentEnum::TERMS_FOR_PROVIDER->getLabel()
         ])))
             ->columnSpanFull();
     }
@@ -254,7 +254,7 @@ class ProviderInformationRegister extends Page implements HasSchemas
         $data = $this->form->getState();
 
         $provider = $this->wrapInDatabaseTransaction(function () use ($data): Model {
-            $data['type'] = ProviderType::INDIVIDUAL;
+            $data['type'] = ProviderTypeEnum::INDIVIDUAL;
             $data['fax'] = $data['fax'] === '+60' ? null : $data['fax'];
             $data['tnc_accepted'] = true;
 
