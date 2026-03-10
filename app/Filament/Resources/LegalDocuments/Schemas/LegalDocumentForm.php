@@ -23,11 +23,9 @@ class LegalDocumentForm
                     ->columnSpanFull(),
                 RichEditor::make('content')
                     ->required()
-                    ->mergeTags(function (): array {
-                        $items = collect(LegalDocumentEnum::cases())->map(fn($item) => $item->value . '_link');
-
-                        return $items->toArray();
-                    })
+                    ->mergeTags(fn() => collect(LegalDocumentEnum::cases())
+                        ->map(fn(LegalDocumentEnum $item) => $item->getLinkId())
+                        ->toArray())
                     ->translatableTabs()
                     ->columnSpanFull(),
                 Toggle::make('mark_as_new_release')

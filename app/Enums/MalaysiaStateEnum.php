@@ -5,7 +5,7 @@ namespace App\Enums;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum MalaysiaState: string implements HasLabel
+enum MalaysiaStateEnum: string implements HasLabel
 {
     case JOHOR = 'JHR';
     case KEDAH = 'KDH';

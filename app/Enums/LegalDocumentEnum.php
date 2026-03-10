@@ -4,6 +4,7 @@ namespace App\Enums;
 
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\HtmlString;
 
 enum LegalDocumentEnum: string implements HasLabel
 {
@@ -28,5 +29,16 @@ enum LegalDocumentEnum: string implements HasLabel
             self::SERVICE_LEVEL_AGREEMENT => 'Service Level Agreement (SLA)',
             self::COPYRIGHT_POLICY => 'Copyright Policy',
         };
+    }
+
+    public function getLinkId(): string
+    {
+        return "{$this->value}_link";
+    }
+
+    public function getLink(): string|Htmlable|null
+    {
+        // TODO: Bind link url for legal document.
+        return new HtmlString("<a href='#' target='_blank'>{$this->getLabel()}</a>");
     }
 }

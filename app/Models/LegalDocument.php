@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\LegalDocumentEnum;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,7 @@ use Spatie\Translatable\HasTranslations;
 
 /**
  * @property LegalDocumentEnum $name
+ * @property Carbon $deleted_at
  */
 class LegalDocument extends Model
 {

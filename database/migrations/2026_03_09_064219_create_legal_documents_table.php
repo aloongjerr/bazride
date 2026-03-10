@@ -14,7 +14,7 @@ return new class extends Migration {
         Schema::create('legal_documents', function (Blueprint $table) {
             $table->id();
             $table->enum('name', LegalDocumentEnum::cases());
-            $table->text('content')->nullable();
+            $table->json('content')->nullable();
             $table->dateTime('started_at');
             $table->softDeletes();
             $table->timestamps();

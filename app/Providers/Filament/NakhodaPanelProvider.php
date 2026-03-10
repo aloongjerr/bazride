@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Enums\LocaleEnum;
 use App\Facades\Bazride;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
@@ -79,10 +80,13 @@ class NakhodaPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentLanguageSwitcherPlugin::make()
-                    ->locales([
-                        ['code' => 'en', 'name' => 'English', 'flag' => 'gb'],
-                        ['code' => 'ms', 'name' => 'Bahasa Malaysia', 'flag' => 'my'],
-                    ])
+                    ->locales(function(): array {
+                        return collect(LocaleEnum::cases())->map(fn(LocaleEnum $locale) => [
+                            'code' => $locale->value,
+                            'name' => $locale->getLabel(),
+                            'flag' => $locale->getFlagCode()
+                        ])->toArray();
+                    })
                     ->showOnAuthPages(),
                 AuthDesignerPlugin::make()
 //                    TODO: Should fetch media from setting.

@@ -175,7 +175,7 @@ return [
                 'update',
                 'delete',
             ],
-            \App\Filament\Resources\LegalDocuments\LegalDocumentsResource::class => [
+            \App\Filament\Resources\LegalDocuments\LegalDocumentResource::class => [
                 'viewAny',
                 'view',
                 'create',
