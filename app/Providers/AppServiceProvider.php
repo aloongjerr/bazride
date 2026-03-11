@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use AbdulmajeedJamaan\FilamentTranslatableTabs\TranslatableTabs;
 use App\Enums\LocaleEnum;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Livewire\Notifications;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\VerticalAlignment;
@@ -65,6 +66,10 @@ class AppServiceProvider extends ServiceProvider
 
     private function registerDefaultFilamentComponents(): void
     {
+        TextInput::configureUsing(function(TextInput $component) {
+            $component->trim();
+        });
+
         Notifications::alignment(Alignment::End);
         Notifications::verticalAlignment(VerticalAlignment::End);
 

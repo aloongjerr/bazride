@@ -9,9 +9,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Route extends Model
 {
     protected $fillable = [
+        'sort',
+        'name',
+        'fetch_area_id',
+        'destination_id',
         'fee',
         'capacity',
         'pickup_time',
+        'provider_id',
         'additional_instruction',
     ];
 

@@ -102,7 +102,6 @@ class ProviderPanelProvider extends PanelProvider
                     ->passwordReset()
                     ->emailVerification()
                     ->themeToggle(),
-                FilamentShieldPlugin::make(),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)

@@ -5,6 +5,7 @@ namespace App\Filament\Provider\Pages\Auth;
 use App\Enums\LegalDocumentEnum;
 use App\Enums\MalaysiaStateEnum;
 use App\Enums\ProviderTypeEnum;
+use App\Filament\Schemas\Components\PostcodeFieldSet;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -137,51 +138,22 @@ class ProviderInformationRegister extends Page implements HasSchemas
     protected function getBusinessAddressFormComponent(): array
     {
         return [
-            FusedGroup::make([
-                Textarea::make('address')
-                    ->label('models.providers.address')
-                    ->translateLabel()
-                    ->placeholder(fn() => __('pages.provider_information_register.form.address_placeholder'))
-                    ->rows(3)
-                    ->required()
-                    ->columnSpanFull(),
-                TextInput::make('postcode')
-                    ->label('models.providers.postcode')
-                    ->translateLabel()
-                    ->placeholder(__('models.providers.postcode'))
-                    ->numeric()
-                    ->length(5)
-                    ->live(true)
-                    ->afterStateUpdated(function (Set $set, ?string $state) {
-                        $response = collect(Http::get(route('bazride.api.postcode', ['postcode' => $state]))->json());
-
-                        if ($response->count() > 0) {
-                            $set('city', $response->get('city'));
-                            $set('state', $response->get('state'));
-                        } else {
-                            $set('city', '');
-                            $set('state', '');
-                        }
-                    })
-                    ->required(),
-                TextInput::make('city')
-                    ->label('models.providers.city')
-                    ->translateLabel()
-                    ->placeholder(__('models.providers.city'))
-                    ->required(),
-                Select::make('state')
-                    ->label('models.providers.state')
-                    ->translateLabel()
-                    ->options(MalaysiaStateEnum::class)
-                    ->placeholder(__('models.providers.state'))
-                    ->required()
-                    ->columnSpanFull(),
-            ])
-                ->columns(2)
+            PostcodeFieldSet::make()
+                ->unshiftFields([
+                    Textarea::make('address')
+                        ->label('models.providers.address')
+                        ->translateLabel()
+                        ->placeholder(fn() => __('pages.provider_information_register.form.address_placeholder'))
+                        ->rows(3)
+                        ->required()
+                        ->columnSpanFull(),
+                ])
+                ->configurePostcodeFieldsUsing(fn(TextInput $postcode_field) => $postcode_field->required())
+                ->configureCityFieldsUsing(fn(TextInput $city_field) => $city_field->required())
+                ->configureStateFieldsUsing(fn(Select $state_field) => $state_field->required())
                 ->label('models.providers.address')
                 ->translateLabel()
-                ->columnSpanFull()
-
+                ->columnSpanFull(),
         ];
     }
 

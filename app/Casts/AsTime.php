@@ -15,7 +15,7 @@ class AsTime implements CastsAttributes
      */
     public function get(Model $model, string $key, mixed $value, array $attributes): mixed
     {
-        return $value ? Carbon::parse($value)->format('H:i') : null;
+        return $value ? Carbon::parse($value)->format('H:i A') : null;
     }
 
     /**
@@ -25,6 +25,6 @@ class AsTime implements CastsAttributes
      */
     public function set(Model $model, string $key, mixed $value, array $attributes): mixed
     {
-        return $value;
+        return Carbon::parse($value)->format('H:i:s');
     }
 }

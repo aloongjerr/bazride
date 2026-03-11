@@ -6,7 +6,15 @@ use App\Enums\MalaysiaStateEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
+/**
+ * @property string $name
+ * @property integer $postcode
+ * @property string $city
+ * @property MalaysiaStateEnum $state
+ * @property Provider $provider
+ */
 class Destination extends Model
 {
     protected $fillable = [

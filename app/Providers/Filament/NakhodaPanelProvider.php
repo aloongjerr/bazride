@@ -80,7 +80,7 @@ class NakhodaPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentLanguageSwitcherPlugin::make()
-                    ->locales(function(): array {
+                    ->locales(function (): array {
                         return collect(LocaleEnum::cases())->map(fn(LocaleEnum $locale) => [
                             'code' => $locale->value,
                             'name' => $locale->getLabel(),
@@ -99,7 +99,23 @@ class NakhodaPanelProvider extends PanelProvider
                     ->emailVerification()
                     ->themeToggle(),
                 FilamentShieldPlugin::make()
-                    ->navigationSort(92),
+                    ->navigationSort(92)
+                    ->globallySearchable(false)
+                    ->gridColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                        'lg' => 3
+                    ])
+                    ->sectionColumnSpan(1)
+                    ->checkboxListColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                        'lg' => 4,
+                    ])
+                    ->resourceCheckboxListColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                    ]),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)

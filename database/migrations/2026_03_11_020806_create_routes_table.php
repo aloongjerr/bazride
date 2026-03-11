@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('routes', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('sort')->default(1);
+            $table->string('name');
             $table->foreignId('fetch_area_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
             $table->foreignId('destination_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
             $table->unsignedInteger('fee');

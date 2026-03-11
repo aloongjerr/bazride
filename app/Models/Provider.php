@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
+ * @property integer $postcode
+ * @property string $city
  * @property MalaysiaStateEnum $state
  */
 class Provider extends Model
@@ -41,6 +43,11 @@ class Provider extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function routes(): HasMany
+    {
+        return $this->hasMany(Route::class);
     }
 
     public function destinations(): HasMany
