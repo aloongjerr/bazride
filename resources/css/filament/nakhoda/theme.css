@@ -2,10 +2,12 @@
 @plugin '@tailwindcss/typography';
 
 @source '../../../../app/Filament/**/*';
-@source '../../../../resources/views/filament/**/*';
 
+@source '../../../../resources/views/filament/**/*';
 @source '../../../../resources/views/vendor/**/*';
+
 @source '../../../../vendor/jeffgreco13/filament-breezy/resources/**/*';
+@source '../../../../vendor/tapp/filament-progress-bar-column';
 
 .fi-main {
     @apply pb-8;

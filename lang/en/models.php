@@ -50,15 +50,27 @@ return [
     'routes' => [
         'label' => 'Route',
         'label_plural' => 'Routes',
+        'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
         'destination' => 'Destination School',
         'fetch_area' => 'Pickup Area',
-        'fee' => 'Monthly Rate',
+        'fee_structure' => 'Monthly Rates',
         'capacity' => 'Total Seats (capacity)',
         'pickup_time' => 'Scheduled pickup',
         'additional_instruction' => 'Additional Instructions / Notes',
         'form' => [
             'additional_instruction' => 'Example: Students should wait at the security guard post.',
-        ]
+            'trip_type' => 'Type of Trip',
+            'one_way' => 'One Way',
+            'round_trip' => 'Round Trip',
+            'rate' => 'Rate',
+        ],
+        'table' => [
+            'capacity_progress_bar' => [
+                'empty' => 'Full',
+                'low' => 'Only :count seats left',
+                'high' => ':count seats still available',
+            ]
+        ],
     ],
     'users' => [
         'label' => 'User',
@@ -66,5 +78,34 @@ return [
         'admin_name' => 'Admin Name',
         'name' => 'Name',
         'email' => 'Email',
+    ],
+    'vehicles' => [
+        'label' => 'Vehicle',
+        'label_plural' => 'Vehicles',
+        'name' => 'Name',
+        'plate_number' => 'Plate No.',
+        'type' => 'Vehicle Type',
+        'seat_capacity' => 'Seat Capacity',
+        'user_id' => 'Driver',
+        'enums' => [
+            'type' => [
+                'van' => 'Van',
+                'school_van' => 'School Van',
+                'bus' => 'Bus',
+                'mini_bus' => 'Mini Bus',
+            ],
+            'status' => [
+                'active' => 'Active',
+                'unavailable' => 'Unavailable',
+                'maintenance' => 'Under Maintenance',
+            ]
+        ],
+        'form' => [
+            'name_placeholder' => 'Example: Van A',
+            'plate_number_placeholder' => 'Example: WYG 5690',
+        ],
+        'table' => [
+            'seat_capacity' => ':count seats',
+        ]
     ],
 ];

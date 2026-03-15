@@ -7,8 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property string $name
+ * @property integer $postcode
+ * @property string $city
+ * @property MalaysiaStateEnum $state
+ * @property Provider $provider
+ */
 class FetchArea extends Model
 {
+    protected $with = [
+        'provider',
+    ];
+
     protected $fillable = [
         'name',
         'postcode',

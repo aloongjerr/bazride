@@ -15,6 +15,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Provider extends Model
 {
+    protected $with = [
+        'user',
+    ];
+
     protected $fillable = [
         'type',
         'business_name',

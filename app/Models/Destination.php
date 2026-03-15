@@ -17,6 +17,10 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
  */
 class Destination extends Model
 {
+    protected $with = [
+        'provider',
+    ];
+
     protected $fillable = [
         'name',
         'postcode',

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->foreignId('fetch_area_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
             $table->foreignId('destination_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
-            $table->unsignedInteger('fee');
+            $table->json('fee_structure');
             $table->unsignedInteger('capacity');
             $table->time('pickup_time');
             $table->foreignId('provider_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();

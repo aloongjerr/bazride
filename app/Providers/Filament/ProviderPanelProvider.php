@@ -110,6 +110,7 @@ class ProviderPanelProvider extends PanelProvider
                     ->enableTwoFactorAuthentication()
                     ->enableBrowserSessions()
             ])
+            ->topNavigation()
             ->unsavedChangesAlerts();
     }
 }

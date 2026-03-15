@@ -2,6 +2,7 @@
 
 namespace App\Filament\Provider\Resources\Routes\Schemas;
 
+use App\Enums\RateTypeEnum;
 use App\Filament\Schemas\Components\PostcodeFieldSet;
 use App\Models\Destination;
 use App\Models\FetchArea;
@@ -11,12 +12,14 @@ use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Operation;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rules\Unique;
 
@@ -31,24 +34,48 @@ class RouteForm
             ->components([
                 static::getDestinationFieldComponent($user),
                 static::getFetchAreaFieldComponent($user),
-                static::getFeeFieldComponent(),
                 static::getCapacityFieldComponent(),
                 static::getPickupTimeFieldComponent(),
+                static::getFeeStructureFieldComponent(),
                 static::getAddInstructionsFieldComponent(),
             ]);
     }
 
-    public static function getFeeFieldComponent(): TextInput
+    public static function getFeeStructureFieldComponent(): Repeater
     {
-        return TextInput::make('fee')
-            ->label('models.routes.fee')
+        return Repeater::make('fee_structure')
+            ->label('models.routes.fee_structure')
             ->translateLabel()
-            ->integer()
-            ->prefix('RM')
-            ->minValue(10)
-            ->step(10)
-            ->default(100)
-            ->required();
+            ->table([
+                Repeater\TableColumn::make(fn() => __('models.routes.form.trip_type'))
+                ->markAsRequired(),
+                Repeater\TableColumn::make(fn() => __('models.routes.form.rate'))
+                ->markAsRequired(),
+            ])
+            ->compact()
+            ->schema([
+                Select::make('trip_type')
+                    ->label('models.routes.form.trip_type')
+                    ->translateLabel()
+                    ->options(RateTypeEnum::class)
+                    ->disableOptionsWhenSelectedInSiblingRepeaterItems()
+                    ->required(),
+                TextInput::make('rate')
+                    ->label('models.routes.form.rate')
+                    ->translateLabel()
+                    ->integer()
+                    ->prefix('RM')
+                    ->minValue(10)
+                    ->step(10)
+                    ->default(100)
+                    ->required()
+            ])
+            ->deletable(fn(string $operation) => $operation === 'create')
+            ->minItems(1)
+            ->maxItems(2)
+            ->reorderableWithDragAndDrop(false)
+            ->reorderableWithButtons()
+            ->columnSpanFull();
     }
 
     public static function getCapacityFieldComponent(): TextInput
@@ -98,7 +125,7 @@ class RouteForm
             ->getOptionLabelFromRecordUsing(fn(Destination $record) => self::getOptionLabel($record))
             ->allowHtml()
             ->required()
-            ->relationship('destination', 'name', ignoreRecord: true)
+            ->relationship('destination', 'name')
             ->createOptionForm(static::getDestinationForm($provider))
             ->createOptionUsing(function (array $data) use ($user) {
                 return $user->provider->destinations()->create($data)->getKey();
@@ -111,6 +138,7 @@ class RouteForm
                 }
                 return $action;
             })
+            ->disabledOn(Operation::Edit)
             ->preload();
     }
 
@@ -126,7 +154,7 @@ class RouteForm
             ->getOptionLabelFromRecordUsing(fn(FetchArea $record) => self::getOptionLabel($record))
             ->allowHtml()
             ->required()
-            ->relationship('fetch_area', 'name', ignoreRecord: true)
+            ->relationship('fetch_area', 'name')
             ->createOptionForm(static::getFetchAreaForm($provider))
             ->createOptionUsing(function (array $data) use ($user) {
                 return $user->provider->fetch_areas()->create($data)->getKey();
@@ -139,6 +167,7 @@ class RouteForm
                 }
                 return $action;
             })
+            ->disabledOn(Operation::Edit)
             ->preload();
     }
 

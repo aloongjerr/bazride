@@ -1,8 +1,19 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
 
 @source '../../../../app/Filament/Provider/**/*';
+
 @source '../../../../resources/views/filament/provider/**/*';
 @source '../../../../resources/views/vendor/**/*';
+
+@source '../../../../vendor/tapp/filament-progress-bar-column';
+
+.display-name-icon {
+    @apply inline-block text-gray-500 mx-2;
+}
+
+.route-list-fetch-area {
+    @apply flex flex-row gap-2 items-center;
+}
 
 .fi-main {
     @apply pb-8;

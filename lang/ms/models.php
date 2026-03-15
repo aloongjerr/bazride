@@ -34,6 +34,8 @@ return [
         'deleted_at' => 'Hingga',
     ],
     'providers' => [
+        'label' => 'Pengusaha',
+        'label_plural' => 'Pengusaha',
         'type' => 'Jenis Akaun',
         'business_name' => 'Nama Perniagaan',
         'ssm' => 'No. SSM',
@@ -48,15 +50,27 @@ return [
     'routes' => [
         'label' => 'Laluan',
         'label_plural' => 'Laluan',
+        'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
         'destination' => 'Sekolah Destinasi',
         'fetch_area' => 'Kawasan Ambilan',
-        'fee' => 'Kadar Bulanan',
+        'fee_structure' => 'Kadar Bulanan',
         'capacity' => 'Jumlah Tempat Duduk (Kapasiti)',
         'pickup_time' => 'Jadual Waktu Ambilan',
         'additional_instruction' => 'Arahan / Nota Tambahan',
         'form' => [
             'additional_instruction' => 'Contoh: Murid perlu menunggu di pondok pengawal.',
-        ]
+            'trip_type' => 'Jenis Perjalanan',
+            'one_way' => 'Sehala',
+            'round_trip' => 'Pergi & Balik',
+            'rate' => 'Kadar',
+        ],
+        'table' => [
+            'capacity_progress_bar' => [
+                'empty' => 'Penuh',
+                'low' => 'Tinggal :count tempat duduk',
+                'high' => ':count tempat duduk masih tersedia',
+            ]
+        ],
     ],
     'users' => [
         'label' => 'Pengguna',
@@ -64,5 +78,24 @@ return [
         'admin_name' => 'Nama Pengurus',
         'name' => 'Nama',
         'email' => 'E-mel',
+    ],
+    'vehicles' => [
+        'label' => 'Kenderaan',
+        'label_plural' => 'Kenderaan',
+        'enums' => [
+            'type' => [
+                'van' => 'Van',
+                'school_van' => 'Van Sekolah',
+                'bus' => 'Bas',
+                'mini_bus' => 'Bas Mini',
+            ],
+        ],
+        'form' => [
+            'name_placeholder' => 'Contoh: Van A',
+            'plate_number_placeholder' => 'Contoh: WYG 5690',
+        ],
+        'table' => [
+            'seat_capacity' => ':count tempat duduk',
+        ]
     ],
 ];

@@ -26,14 +26,11 @@ class CreateRoute extends CreateRecord
             ])->implode('_');
             $data['name'] = $name;
 
-
-
             $last_route = $user->provider->routes()->orderBy('sort', 'desc')->first();
             $sort = $last_route ? $last_route->sort+1 : 1;
             $data['sort'] = $sort;
 
             $data['provider_id'] = $user->provider->getKey();
-
         }
 
         return $data;
