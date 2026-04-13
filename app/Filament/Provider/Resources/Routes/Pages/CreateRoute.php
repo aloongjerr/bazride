@@ -2,42 +2,62 @@
 
 namespace App\Filament\Provider\Resources\Routes\Pages;
 
+use App\Enums\RouteTripSegmentEnum;
 use App\Filament\Provider\Resources\Routes\RouteResource;
+use App\Filament\Provider\Resources\Routes\Schemas\RouteForm;
 use App\Models\Destination;
 use App\Models\FetchArea;
 use App\Models\User;
+use App\Traits\HasRouteFormFields;
 use Filament\Facades\Filament;
 use Filament\Resources\Pages\CreateRecord;
+use Illuminate\Database\Eloquent\Model;
 
 class CreateRoute extends CreateRecord
 {
+    use CreateRecord\Concerns\HasWizard, HasRouteFormFields;
+
     protected static string $resource = RouteResource::class;
     protected static bool $canCreateAnother = false;
 
-    protected function mutateFormDataBeforeCreate(array $data): array
+    public function getStartStep(): int
     {
-        /** @var User $user */
-        $user = Filament::auth()->user();
-        if($user->isProvider()){
-            $name = collect([
-                $data['destination_id'],
-                $data['fetch_area_id'],
-                $user->provider->getKey(),
-            ])->implode('_');
-            $data['name'] = $name;
+        return 2;
+    }
 
-            $last_route = $user->provider->routes()->orderBy('sort', 'desc')->first();
-            $sort = $last_route ? $last_route->sort+1 : 1;
-            $data['sort'] = $sort;
+    public function getSteps(): array
+    {
+        return [
+            static::getRouteStep(),
+            static::getCreateRouteTripStep(),
+        ];
+    }
 
-            $data['provider_id'] = $user->provider->getKey();
-        }
+    protected function handleRecordCreation(array $data): Model
+    {
+        dd($data);
+        return $this->wrapInDatabaseTransaction(function() use ($data) {
+            $route = static::getModel()::create($data);
 
-        return $data;
+            $route_trips_data = [
+                [
+                    'segment' => RouteTripSegmentEnum::TO_SCHOOL,
+                    'start_time' => '06:45 AM',
+                ],
+                [
+                    'segment' => RouteTripSegmentEnum::FROM_SCHOOL,
+                    'start_time' => '01:35 AM',
+                ],
+            ];
+
+            $route->route_trips()->createMany($route_trips_data);
+
+            return $route;
+        });
     }
 
     protected function getRedirectUrl(): string
     {
-        return $this->getResource()::getUrl('index');
+        return $this->getResourceUrl('edit', ['step' => 2, ...$this->getRedirectUrlParameters()]);
     }
 }

@@ -13,8 +13,8 @@ enum RouteTripSegmentEnum: string implements HasLabel
     public function getLabel(): string|Htmlable|null
     {
         return match ($this) {
-            self::TO_SCHOOL => __('To School'),
-            self::FROM_SCHOOL => __('From School'),
+            self::TO_SCHOOL => __('models.route_trips.to_school'),
+            self::FROM_SCHOOL => __('models.route_trips.from_school'),
         };
     }
 }

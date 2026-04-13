@@ -21,7 +21,7 @@ class VehicleResource extends Resource
 {
     protected static ?string $model = Vehicle::class;
     protected static string|BackedEnum|null $navigationIcon = 'fas-van-shuttle';
-    protected static ?string $recordTitleAttribute = 'name';
+    protected static ?string $recordTitleAttribute = 'plate_no';
     protected static ?int $navigationSort = 52;
 
     public static function getNavigationGroup(): string|UnitEnum|null
@@ -34,10 +34,10 @@ class VehicleResource extends Resource
         return VehicleForm::configure($schema);
     }
 
-    public static function infolist(Schema $schema): Schema
-    {
-        return VehicleInfolist::configure($schema);
-    }
+//    public static function infolist(Schema $schema): Schema
+//    {
+//        return VehicleInfolist::configure($schema);
+//    }
 
     public static function table(Table $table): Table
     {

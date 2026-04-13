@@ -2,225 +2,271 @@
 
 namespace App\Filament\Provider\Resources\Routes\Schemas;
 
-use App\Enums\RateTypeEnum;
+use App\Enums\LocationTypeEnum;
+use App\Enums\RouteTripSegmentEnum;
+use App\Filament\Provider\Resources\Routes\Pages\CreateRoute;
 use App\Filament\Schemas\Components\PostcodeFieldSet;
-use App\Models\Destination;
-use App\Models\FetchArea;
-use App\Models\Provider;
+use App\Models\Location;
+use App\Models\RouteTrip;
 use App\Models\User;
-use Filament\Actions\Action;
+use App\Models\Vehicle;
+use Carbon\Carbon;
+use Closure;
 use Filament\Facades\Filament;
-use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
+use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Components\Wizard;
+use Filament\Schemas\Components\Wizard\Step;
 use Filament\Schemas\Schema;
-use Filament\Support\Enums\Operation;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Validation\Rules\Unique;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Http\Request;
 
 class RouteForm
 {
     public static function configure(Schema $schema): Schema
     {
-        /** @var User $user */
-        $user = Filament::auth()->user();
-
         return $schema
             ->components([
-                static::getDestinationFieldComponent($user),
-                static::getFetchAreaFieldComponent($user),
-                static::getCapacityFieldComponent(),
-                static::getPickupTimeFieldComponent(),
-                static::getFeeStructureFieldComponent(),
-                static::getAddInstructionsFieldComponent(),
+                Wizard::make([
+                    static::getRouteStep(),
+                    static::getRouteTripStep()
+
+                ])
+                    ->startOnStep(fn(Request $request) => $request->input('step') ?? 1)
+                    ->persistStepInQueryString()
+                    ->columnSpanFull()
             ]);
     }
 
-    public static function getFeeStructureFieldComponent(): Repeater
+    public static function getRouteStep(): Step
     {
-        return Repeater::make('fee_structure')
-            ->label('models.routes.fee_structure')
+        /** @var User $user */
+        $user = Filament::auth()->user();
+
+        return Step::make('models.routes.label')
             ->translateLabel()
-            ->table([
-                Repeater\TableColumn::make(fn() => __('models.routes.form.trip_type'))
-                ->markAsRequired(),
-                Repeater\TableColumn::make(fn() => __('models.routes.form.rate'))
-                ->markAsRequired(),
-            ])
-            ->compact()
             ->schema([
-                Select::make('trip_type')
-                    ->label('models.routes.form.trip_type')
-                    ->translateLabel()
-                    ->options(RateTypeEnum::class)
-                    ->disableOptionsWhenSelectedInSiblingRepeaterItems()
-                    ->required(),
-                TextInput::make('rate')
-                    ->label('models.routes.form.rate')
-                    ->translateLabel()
-                    ->integer()
-                    ->prefix('RM')
-                    ->minValue(10)
-                    ->step(10)
-                    ->default(100)
-                    ->required()
+                static::getNameField(),
+                static::getVehicleField(),
+                Hidden::make('provider_id')
+                    ->default($user->provider->getKey()),
+                Hidden::make('user_id')
+                    ->default($user->getKey()),
             ])
-            ->deletable(fn(string $operation) => $operation === 'create')
-            ->minItems(1)
-            ->maxItems(2)
-            ->reorderableWithDragAndDrop(false)
-            ->reorderableWithButtons()
-            ->columnSpanFull();
+            ->columns(2);
     }
 
-    public static function getCapacityFieldComponent(): TextInput
+    public static function getNameField(): TextInput
     {
-        return TextInput::make('capacity')
-            ->label('models.routes.capacity')
+        return TextInput::make('name')
+            ->label('models.routes.name')
             ->translateLabel()
-            ->integer()
-            ->prefixIcon('mdi-seat')
-            ->minValue(1)
-            ->default(15)
             ->required();
     }
 
-    public static function getPickupTimeFieldComponent(): TimePicker
+    public static function getVehicleField(): Select
     {
-        return TimePicker::make('pickup_time')
-            ->label('models.routes.pickup_time')
+        return Select::make('vehicle_id')
+            ->relationship('vehicle', 'plate_no')
+            ->getOptionLabelFromRecordUsing(fn(Vehicle $vehicle) => "{$vehicle->type->getLabel()} - {$vehicle->plate_no}")
+            ->required();
+    }
+
+    public static function getCreateRouteTripStep(): Step
+    {
+        return Step::make('models.route_trips.label')
             ->translateLabel()
+            ->schema([
+                Tabs::make()
+                    ->tabs([
+                        static::getTabRouteTripToSchool(),
+                        static::getTabRouteTripFromSchool()
+                    ])
+            ]);
+    }
+
+    public static function getTabRouteTripToSchool(): Tabs\Tab
+    {
+        return Tabs\Tab::make(RouteTripSegmentEnum::TO_SCHOOL->getLabel())
+            ->id(RouteTripSegmentEnum::TO_SCHOOL->value)
+            ->schema([
+                static::getRouteTripStopRepeater(RouteTripSegmentEnum::TO_SCHOOL)
+                    ->schema([
+                        static::getRouteTripStopLocationField(),
+                        static::getRouteTripStopEtaField(),
+                    ]),
+            ]);
+//            ->live()
+//            ->afterStateUpdated(function (Set $set, $state) {
+//                $from_school_fields = collect($state['trip_to_school'])
+//                    ->reverse()
+//                    ->map(function ($item) {
+//                        return [
+//                            ...$item,
+//                            'eta' => null
+//                        ];
+//                    })
+//                    ->all();
+//                $set('trip_from_school', $from_school_fields);
+//            });
+    }
+
+    public static function getTabRouteTripFromSchool(): Tabs\Tab
+    {
+        return Tabs\Tab::make(RouteTripSegmentEnum::FROM_SCHOOL->getLabel())
+            ->id(RouteTripSegmentEnum::FROM_SCHOOL->value)
+            ->schema([
+                static::getRouteTripStopRepeater(RouteTripSegmentEnum::FROM_SCHOOL)
+                    ->schema([
+                        static::getRouteTripStopLocationField(),
+                        static::getRouteTripStopEtaField(),
+                    ]),
+            ]);
+    }
+
+    public static function getRouteTripStopEtaField(): TimePicker
+    {
+        return TimePicker::make('eta')
             ->format('h:i A')
             ->seconds(false)
-            ->prefixIcon('mdi-timer-marker-outline')
-            ->default('07:00 AM')
-            ->weekStartsOnMonday()
             ->required();
     }
 
-    public static function getAddInstructionsFieldComponent(): Textarea
+    public static function getRouteTripStopLocationField(): Select
     {
-        return Textarea::make('additional_instruction')
-            ->label('models.routes.additional_instruction')
+        return Select::make('location_id')
+            ->options(Location::query()->limit(20)->get()->pluck('option_label', 'id')->all())
+            ->searchable()
+            ->getSearchResultsUsing(fn(string $search): array => Location::query()
+                ->where('name', 'LIKE', "%{$search}%")
+                ->limit(20)
+                ->get()
+                ->pluck('option_label', 'id')
+                ->all()
+            )
+            ->createOptionForm([
+                Select::make('type')
+                    ->options(LocationTypeEnum::class)
+                    ->required(),
+                TextInput::make('name')
+                    ->required(),
+                PostcodeFieldSet::make()
+                    ->markAsRequired(),
+                Hidden::make('provider_id')->default(function () {
+                    /** @var User $user */
+                    $user = Filament::auth()->user();
+                    return $user->provider->getKey();
+                })
+            ])
+            ->createOptionUsing(function (array $data) {
+                return Location::query()->create($data)->getKey();
+            })
+            ->disableOptionsWhenSelectedInSiblingRepeaterItems()
+            ->allowHtml()
+            ->required();
+    }
+
+    public static function getRouteTripStopRepeater(RouteTripSegmentEnum $trip_segment): Repeater
+    {
+        return Repeater::make("trip_{$trip_segment->value}")
+            ->compact()
+            ->table([
+                Repeater\TableColumn::make('Location')
+                    ->markAsRequired(),
+                Repeater\TableColumn::make('Estimated Time of Arrival')
+                    ->markAsRequired()
+            ])
+            ->reorderable()
+            ->markAsRequired();
+    }
+
+    public static function getRouteTripStep(): Step
+    {
+        return Step::make('models.route_trips.label')
             ->translateLabel()
-            ->rows(3)
-            ->placeholder(fn() => __('models.routes.form.additional_instruction'))
+            ->schema([
+                static::getRouteTripField()
+            ])
+            ->columns(2);
+    }
+
+    public static function getRouteTripField(): Repeater
+    {
+        return Repeater::make('route_trips')
+            ->label('models.route_trips.label')
+            ->translateLabel()
+            ->relationship()
+            ->schema([
+                Select::make('segment')
+                    ->options(RouteTripSegmentEnum::class)
+                    ->disabled()
+                    ->saved(),
+                TimePicker::make('start_time')
+                    ->format('h:i A')
+                    ->seconds(false)
+                    ->required(),
+                Repeater::make('route_stops')
+                    ->relationship()
+                    ->schema([
+                        Select::make('location_id')
+                            ->relationship('location', 'name')
+                            ->getOptionLabelFromRecordUsing(fn(Location $location) => "<div>{$location->name}</div><span class='text-gray-600 dark:text-gray-400'>{$location->city}, {$location->state->getLabel()}</span>")
+                            ->createOptionForm([
+                                Select::make('type')
+                                    ->options(LocationTypeEnum::class)
+                                    ->required(),
+                                TextInput::make('name')
+                                    ->required(),
+                                PostcodeFieldSet::make()
+                                    ->markAsRequired(),
+                                Hidden::make('provider_id')->default(function () {
+                                    /** @var User $user */
+                                    $user = Filament::auth()->user();
+                                    return $user->provider->getKey();
+                                })
+                            ])->createOptionUsing(function (array $data) {
+                                return Location::query()->create($data)->getKey();
+                            })
+                            ->disableOptionsWhenSelectedInSiblingRepeaterItems()
+                            ->live()
+                            ->allowHtml()
+                            ->searchable()
+                            ->preload()
+                            ->optionsLimit(20)
+                            ->required(),
+                        TimePicker::make('eta')
+                            ->format('h:i A')
+                            ->seconds(false)
+                            ->required()
+                    ])
+                    ->mutateRelationshipDataBeforeCreateUsing(function (array $data) {
+                        dd($data, "Create");
+                    })
+                    ->mutateRelationshipDataBeforeSaveUsing(function (array $data) {
+                        dd($data, "Save");
+                    })
+                    ->orderColumn('stop_order')
+                    ->collapsible()
+                    ->reorderable()
+                    ->reorderableWithButtons()
+                    ->reorderableWithDragAndDrop(false)
+                    ->itemLabel(fn(array $state) => $state['location_id'] ? Location::query()->find($state['location_id'])->name : null)
+                    ->required(),
+            ])
+            ->addable(false)
+            ->deletable(false)
+            ->reorderable(false)
+            ->itemLabel(fn(array $state): ?string => $state['segment']?->getLabel() ?? null)
+            ->grid(2)
+            ->required()
             ->columnSpanFull();
-    }
-
-    public static function getDestinationFieldComponent(User $user): Select
-    {
-        $provider = $user->provider;
-        return Select::make('destination_id')
-            ->label('models.routes.destination')
-            ->translateLabel()
-            ->prefixIcon('mdi-school')
-            ->searchable()
-            ->optionsLimit(20)
-            ->getOptionLabelFromRecordUsing(fn(Destination $record) => self::getOptionLabel($record))
-            ->allowHtml()
-            ->required()
-            ->relationship('destination', 'name')
-            ->createOptionForm(static::getDestinationForm($provider))
-            ->createOptionUsing(function (array $data) use ($user) {
-                return $user->provider->destinations()->create($data)->getKey();
-            })
-            ->editOptionForm(static::getDestinationForm($provider))
-            ->editOptionAction(function (Action $action, ?string $state) use ($user) {
-                if ($state) {
-                    $destination = Destination::query()->find($state);
-                    $action->hidden(fn() => $destination->provider()->isNot($user->provider));
-                }
-                return $action;
-            })
-            ->disabledOn(Operation::Edit)
-            ->preload();
-    }
-
-    public static function getFetchAreaFieldComponent(User $user): Select
-    {
-        $provider = $user->provider;
-        return Select::make('fetch_area_id')
-            ->label('models.routes.fetch_area')
-            ->translateLabel()
-            ->prefixIcon('mdi-map-marker-radius')
-            ->searchable()
-            ->optionsLimit(20)
-            ->getOptionLabelFromRecordUsing(fn(FetchArea $record) => self::getOptionLabel($record))
-            ->allowHtml()
-            ->required()
-            ->relationship('fetch_area', 'name')
-            ->createOptionForm(static::getFetchAreaForm($provider))
-            ->createOptionUsing(function (array $data) use ($user) {
-                return $user->provider->fetch_areas()->create($data)->getKey();
-            })
-            ->editOptionForm(static::getFetchAreaForm($provider))
-            ->editOptionAction(function (Action $action, ?string $state) use ($user) {
-                if ($state) {
-                    $fetch_area = FetchArea::query()->find($state);
-                    $action->hidden(fn() => $fetch_area->provider()->isNot($user->provider));
-                }
-                return $action;
-            })
-            ->disabledOn(Operation::Edit)
-            ->preload();
-    }
-
-    /**
-     * @param Destination|FetchArea $record
-     * @return string
-     */
-    protected static function getOptionLabel(Destination|FetchArea $record): string
-    {
-        return "<div>$record->name</div><div class='text-gray-500 text-sm'>{$record->city}, {$record->state->getLabel()}</div>";
-    }
-
-    public static function getFetchAreaForm(Provider $provider): array
-    {
-        return [
-            TextInput::make('name')
-                ->label('models.fetch_areas.name')
-                ->translateLabel()
-                ->unique(column: 'name', modifyRuleUsing: fn(Unique $rule, Get $get) => $rule
-                    ->where('postcode', $get('postcode'))
-                )
-                ->placeholder(fn() => __('models.fetch_areas.form.name_placeholder'))
-                ->autocapitalize('words')
-                ->required(),
-            PostcodeFieldSet::make()
-                ->configurePostcodeFieldsUsing(fn(TextInput $postcode_field) => $postcode_field
-                    ->default($provider->postcode)->required())
-                ->configureCityFieldsUsing(fn(TextInput $city_field) => $city_field
-                    ->default($provider->city)->required())
-                ->configureStateFieldsUsing(fn(Select $state_field) => $state_field
-                    ->default($provider->state)->required()),
-        ];
-    }
-
-    public static function getDestinationForm(Provider $provider): array
-    {
-        return [
-            TextInput::make('name')
-                ->label('models.destinations.name')
-                ->translateLabel()
-                ->unique(column: 'name', modifyRuleUsing: fn(Unique $rule, Get $get) => $rule
-                    ->where('postcode', $get('postcode'))
-                )
-                ->placeholder(fn() => __('models.destinations.form.name_placeholder'))
-                ->autocapitalize('words')
-                ->required(),
-            PostcodeFieldSet::make()
-                ->configurePostcodeFieldsUsing(fn(TextInput $postcode_field) => $postcode_field
-                    ->default($provider->postcode)->required())
-                ->configureCityFieldsUsing(fn(TextInput $city_field) => $city_field
-                    ->default($provider->city)->required())
-                ->configureStateFieldsUsing(fn(Select $state_field) => $state_field
-                    ->default($provider->state)->required()->columnSpanFull()),
-        ];
     }
 }

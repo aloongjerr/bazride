@@ -14,14 +14,14 @@ return new class extends Migration
     {
         Schema::create('route_stops', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('route_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignId('route_trip_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->foreignId('location_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
             $table->enum('type', LocationTypeEnum::cases());
             $table->unsignedInteger('stop_order')->default(1);
             $table->time('eta')->nullable();
             $table->timestamps();
 
-            $table->index(['route_id', 'stop_order']);
+            $table->index(['route_trip_id', 'stop_order']);
             $table->index(['type', 'location_id']);
         });
     }

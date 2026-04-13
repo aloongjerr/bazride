@@ -20,6 +20,7 @@ class Provider extends Model
     ];
 
     protected $fillable = [
+        'user_id',
         'type',
         'business_name',
         'ssm',
@@ -31,6 +32,7 @@ class Provider extends Model
         'fax',
         'website',
         'tnc_accepted',
+        'legal_document_id',
     ];
 
     protected function casts(): array
@@ -49,18 +51,18 @@ class Provider extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function legal_document(): BelongsTo
+    {
+        return $this->belongsTo(LegalDocument::class);
+    }
+
     public function routes(): HasMany
     {
         return $this->hasMany(Route::class);
     }
 
-    public function destinations(): HasMany
+    public function locations(): HasMany
     {
-        return $this->hasMany(Destination::class);
-    }
-
-    public function fetch_areas(): HasMany
-    {
-        return $this->hasMany(FetchArea::class);
+        return $this->hasMany(Location::class);
     }
 }

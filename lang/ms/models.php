@@ -25,6 +25,15 @@ return [
             'name_placeholder' => 'Contoh: Taman Rimbun Selatan',
         ]
     ],
+    'locations' => [
+        'label' => 'Lokasi',
+        'label_plural' => 'Lokasi',
+        'name' => 'Nama',
+        'type' => 'Jenis',
+        'postcode' => 'Poskod',
+        'city' => 'Bandar',
+        'state' => 'Negeri',
+    ],
     'legal_documents' => [
         'label' => 'Legal Document',
         'label_plural' => 'Legal Documents',
@@ -50,6 +59,8 @@ return [
     'routes' => [
         'label' => 'Laluan',
         'label_plural' => 'Laluan',
+        'name' => 'Nama',
+        'vehicle_id' => 'Kenderaan',
         'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
         'destination' => 'Sekolah Destinasi',
         'fetch_area' => 'Kawasan Ambilan',
@@ -58,6 +69,7 @@ return [
         'pickup_time' => 'Jadual Waktu Ambilan',
         'additional_instruction' => 'Arahan / Nota Tambahan',
         'form' => [
+            'name' => 'Nama Laluan',
             'additional_instruction' => 'Contoh: Murid perlu menunggu di pondok pengawal.',
             'trip_type' => 'Jenis Perjalanan',
             'one_way' => 'Sehala',
@@ -72,6 +84,22 @@ return [
             ]
         ],
     ],
+    'route_trips' => [
+        'label' => 'Perjalanan Laluan',
+        'label_plural' => 'Perjalanan Laluan',
+        'to_school' => 'Laluan ke Sekolah',
+        'from_school' => 'Laluan dari Sekolah',
+        'form' => [
+            'to_school_description' => 'Urutan Hentian (Ke Sekolah)',
+            'from_school_description' => 'Urutan Hentian (Dari Sekolah)',
+        ],
+        'table' => [
+            'route_trips' => [
+                'location' => 'Lokasi',
+                'eta' => 'Anggaran Masa Ketibaan (ETA)',
+            ]
+        ],
+    ],
     'users' => [
         'label' => 'Pengguna',
         'label_plural' => 'Pengguna',
@@ -82,6 +110,9 @@ return [
     'vehicles' => [
         'label' => 'Kenderaan',
         'label_plural' => 'Kenderaan',
+        'plate_no' => 'No. Pendaftaran',
+        'type' => 'Jenis Kenderaan',
+        'seat_capacity' => 'Kapasiti Tempat Duduk',
         'enums' => [
             'type' => [
                 'van' => 'Van',
@@ -89,9 +120,13 @@ return [
                 'bus' => 'Bas',
                 'mini_bus' => 'Bas Mini',
             ],
+            'status' => [
+                'active' => 'Aktif',
+                'unavailable' => 'Tidak Aktif',
+                'maintenance' => 'Dalam Penyelenggaraan',
+            ]
         ],
         'form' => [
-            'name_placeholder' => 'Contoh: Van A',
             'plate_number_placeholder' => 'Contoh: WYG 5690',
         ],
         'table' => [

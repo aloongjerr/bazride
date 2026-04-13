@@ -25,6 +25,15 @@ return [
             'name_placeholder' => 'Example: Taman Rimbun Selatan',
         ]
     ],
+    'locations' => [
+        'label' => 'Location',
+        'label_plural' => 'Locations',
+        'name' => 'Name',
+        'type' => 'Type',
+        'postcode' => 'Postcode',
+        'city' => 'City',
+        'state' => 'State',
+    ],
     'legal_documents' => [
         'label' => 'Legal Document',
         'label_plural' => 'Legal Documents',
@@ -50,6 +59,8 @@ return [
     'routes' => [
         'label' => 'Route',
         'label_plural' => 'Routes',
+        'name' => 'Name',
+        'vehicle_id' => 'Vehicle',
         'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
         'destination' => 'Destination School',
         'fetch_area' => 'Pickup Area',
@@ -58,6 +69,7 @@ return [
         'pickup_time' => 'Scheduled pickup',
         'additional_instruction' => 'Additional Instructions / Notes',
         'form' => [
+            'name' => 'Route Name',
             'additional_instruction' => 'Example: Students should wait at the security guard post.',
             'trip_type' => 'Type of Trip',
             'one_way' => 'One Way',
@@ -72,6 +84,22 @@ return [
             ]
         ],
     ],
+    'route_trips' => [
+        'label' => 'Route Trip',
+        'label_plural' => 'Route Trips',
+        'to_school' => 'Trip to School',
+        'from_school' => 'Trip from School',
+        'form' => [
+            'to_school_description' => 'Stop Sequence (To School)',
+            'from_school_description' => 'Stop Sequence (From School)',
+        ],
+        'table' => [
+            'route_trips' => [
+                'location' => 'Location',
+                'eta' => 'Estimated Time of Arrival (ETA)',
+            ]
+        ],
+    ],
     'users' => [
         'label' => 'User',
         'label_plural' => 'Users',
@@ -82,11 +110,9 @@ return [
     'vehicles' => [
         'label' => 'Vehicle',
         'label_plural' => 'Vehicles',
-        'name' => 'Name',
-        'plate_number' => 'Plate No.',
+        'plate_no' => 'Registration No.',
         'type' => 'Vehicle Type',
         'seat_capacity' => 'Seat Capacity',
-        'user_id' => 'Driver',
         'enums' => [
             'type' => [
                 'van' => 'Van',

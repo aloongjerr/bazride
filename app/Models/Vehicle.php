@@ -5,26 +5,26 @@ namespace App\Models;
 use App\Enums\VehicleStatusEnum;
 use App\Enums\VehicleTypeEnum;
 use Filament\Facades\Filament;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property string $plate_number
+ * @property string $plate_no
  * @property integer $seat_capacity
+ * @property VehicleTypeEnum $type
  */
 class Vehicle extends Model
 {
     protected $with = [];
 
     protected $fillable = [
-        'name',
-        'plate_number',
+        'provider_id',
+        'plate_no',
         'type',
         'seat_capacity',
-        'user_id',
-        'provider_id',
         'status',
     ];
 
@@ -37,16 +37,15 @@ class Vehicle extends Model
     }
 
     #[Scope]
-    public function isOwned(Builder $query): void
+    public function isOwned(Builder $query, User $user = null): void
     {
-        /** @var Provider $provider */
-        $provider = Filament::auth()->user()->provider;
-        $query->where('provider_id', $provider->getKey());
-    }
+        if(is_null($user)) {
+            /** @var User $user */
+            $user = Filament::auth()->user();
+        }
 
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
+        $provider = $user->provider;
+        $query->where('provider_id', $provider->getKey());
     }
 
     public function provider(): BelongsTo

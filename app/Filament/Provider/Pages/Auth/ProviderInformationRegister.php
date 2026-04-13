@@ -6,6 +6,7 @@ use App\Enums\LegalDocumentEnum;
 use App\Enums\MalaysiaStateEnum;
 use App\Enums\ProviderTypeEnum;
 use App\Filament\Schemas\Components\PostcodeFieldSet;
+use App\Models\LegalDocument;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -229,6 +230,10 @@ class ProviderInformationRegister extends Page implements HasSchemas
             $data['type'] = ProviderTypeEnum::INDIVIDUAL;
             $data['fax'] = $data['fax'] === '+60' ? null : $data['fax'];
             $data['tnc_accepted'] = true;
+
+            $tnc = LegalDocument::query()->firstWhere('name', LegalDocumentEnum::TERMS_FOR_PROVIDER);
+            $data['legal_document_id'] = $tnc->getKey();
+
 
             /** @var User $user */
             $user = filament()->auth()->user();

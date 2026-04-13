@@ -126,6 +126,17 @@ class PostcodeFieldSet extends FusedGroup
             ->columnSpanFull();
     }
 
+    public function markAsRequired(bool | Closure | null $condition = true): static
+    {
+        $this->isMarkedAsRequired = $condition;
+
+        $this->postcode_field->required($this->isMarkedAsRequired());
+        $this->city_field->required($this->isMarkedAsRequired());
+        $this->state_field->required($this->isMarkedAsRequired());
+
+        return $this;
+    }
+
     protected function resolveDefaultClosureDependencyForEvaluationByName(string $parameterName): array
     {
         return match ($parameterName) {
