@@ -61,26 +61,39 @@ return [
         'label_plural' => 'Routes',
         'name' => 'Name',
         'vehicle_id' => 'Vehicle',
-        'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
-        'destination' => 'Destination School',
-        'fetch_area' => 'Pickup Area',
-        'fee_structure' => 'Monthly Rates',
-        'capacity' => 'Total Seats (capacity)',
-        'pickup_time' => 'Scheduled pickup',
-        'additional_instruction' => 'Additional Instructions / Notes',
+        'one_way_fee_amount' => 'One way trip Fee',
+        'round_trip_fee_amount' => 'Round trip Fee',
+//        'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
+//        'destination' => 'Destination School',
+//        'fetch_area' => 'Pickup Area',
+//        'fee_structure' => 'Monthly Rates',
+//        'capacity' => 'Total Seats (capacity)',
+//        'pickup_time' => 'Scheduled pickup',
+//        'additional_instruction' => 'Additional Instructions / Notes',
         'form' => [
             'name' => 'Route Name',
-            'additional_instruction' => 'Example: Students should wait at the security guard post.',
-            'trip_type' => 'Type of Trip',
-            'one_way' => 'One Way',
-            'round_trip' => 'Round Trip',
-            'rate' => 'Rate',
+            'is_negotiable' => 'Price is negotiable',
+            'negotiation_notes' => 'Negotiation Notes',
+//            'additional_instruction' => 'Example: Students should wait at the security guard post.',
+//            'trip_type' => 'Type of Trip',
+//            'one_way' => 'One Way',
+//            'round_trip' => 'Round Trip',
+//            'rate' => 'Rate',
+            'placeholder' => [
+                'negotiation_notes' => 'Example: I am willing to discuss the price if the student is an orphan, has many siblings, or the distance from home is less than 3km.'
+            ],
+            'below_content' => [
+                'one_way_fee_amount' => 'Leave blank if one-way trips are not provided.'
+            ],
+            'section' => [
+                'fee_structure' => 'Fee Structure',
+            ]
         ],
         'table' => [
             'capacity_progress_bar' => [
-                'empty' => 'Full',
-                'low' => 'Only :count seats left',
-                'high' => ':count seats still available',
+//                'empty' => 'Full',
+//                'low' => 'Only :count seats left',
+//                'high' => ':count seats still available',
             ]
         ],
     ],

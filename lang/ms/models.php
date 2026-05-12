@@ -61,26 +61,39 @@ return [
         'label_plural' => 'Laluan',
         'name' => 'Nama',
         'vehicle_id' => 'Kenderaan',
-        'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
-        'destination' => 'Sekolah Destinasi',
-        'fetch_area' => 'Kawasan Ambilan',
-        'fee_structure' => 'Kadar Bulanan',
-        'capacity' => 'Jumlah Tempat Duduk (Kapasiti)',
-        'pickup_time' => 'Jadual Waktu Ambilan',
-        'additional_instruction' => 'Arahan / Nota Tambahan',
+        'one_way_fee_amount' => 'Yuran perjalanan Sehala',
+        'round_trip_fee_amount' => 'Yuran perjalanan Pergi Balik',
+//        'display_name' => '<span>:destination</span> <x-fas-arrow-right-arrow-left height="16px" class="display-name-icon" /> <span>:fetch_area</span>',
+//        'destination' => 'Sekolah Destinasi',
+//        'fetch_area' => 'Kawasan Ambilan',
+//        'fee_structure' => 'Kadar Bulanan',
+//        'capacity' => 'Jumlah Tempat Duduk (Kapasiti)',
+//        'pickup_time' => 'Jadual Waktu Ambilan',
+//        'additional_instruction' => 'Arahan / Nota Tambahan',
         'form' => [
             'name' => 'Nama Laluan',
-            'additional_instruction' => 'Contoh: Murid perlu menunggu di pondok pengawal.',
-            'trip_type' => 'Jenis Perjalanan',
-            'one_way' => 'Sehala',
-            'round_trip' => 'Pergi & Balik',
-            'rate' => 'Kadar',
+            'is_negotiable' => 'Harga boleh dirunding',
+            'negotiation_notes' => 'Nota Rundingan',
+//            'additional_instruction' => 'Contoh: Murid perlu menunggu di pondok pengawal.',
+//            'trip_type' => 'Jenis Perjalanan',
+//            'one_way' => 'Sehala',
+//            'round_trip' => 'Pergi & Balik',
+//            'rate' => 'Kadar',
+            'placeholder' => [
+                'negotiation_notes' => 'Contoh: Saya sedia berbincang harga jika pelajar adalah anak yatim, ada ramai adik-beradik, atau jarak rumah bawah 3km.'
+            ],
+            'below_content' => [
+                'one_way_fee_amount' => 'Biarkan kosong jika perjalanan sehala tidak disediakan.'
+            ],
+            'section' => [
+                'fee_structure' => 'Struktur Yuran',
+            ]
         ],
         'table' => [
             'capacity_progress_bar' => [
-                'empty' => 'Penuh',
-                'low' => 'Tinggal :count tempat duduk',
-                'high' => ':count tempat duduk masih tersedia',
+//                'empty' => 'Penuh',
+//                'low' => 'Tinggal :count tempat duduk',
+//                'high' => ':count tempat duduk masih tersedia',
             ]
         ],
     ],

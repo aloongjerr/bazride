@@ -15,6 +15,11 @@ class BazrideCore
         }
         return $subDomain . config('session.domain');
     }
+
+    public static function getCurrency()
+    {
+        return 'RM';
+    }
 //    public function __construct()
 //    {
 //    }

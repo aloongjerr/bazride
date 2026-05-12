@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\AsCurrency;
 use App\Casts\AsTime;
 use App\Enums\RouteStatusEnum;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -28,12 +29,19 @@ class Route extends Model
         'vehicle_id',
         'name',
         'user_id',
+        'one_way_fee_amount',
+        'round_trip_fee_amount',
+        'is_negotiable',
+        'negotiation_notes',
         'status',
     ];
 
     protected function casts(): array
     {
         return [
+            'one_way_fee_amount' => AsCurrency::class,
+            'round_trip_fee_amount' => AsCurrency::class,
+            'is_negotiable' => 'boolean',
             'status' => RouteStatusEnum::class,
         ];
     }

@@ -4,6 +4,7 @@ namespace App\Traits;
 
 use App\Enums\LocationTypeEnum;
 use App\Enums\RouteTripSegmentEnum;
+use App\Facades\Bazride;
 use App\Filament\Schemas\Components\PostcodeFieldSet;
 use App\Models\Location;
 use App\Models\User;
@@ -12,9 +13,13 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard\Step;
 
 trait HasRouteFormFields
@@ -54,6 +59,7 @@ trait HasRouteFormFields
             ->getOptionLabelFromRecordUsing(fn(Vehicle $vehicle) => "{$vehicle->type->getLabel()} - {$vehicle->plate_no}")
             ->required();
     }
+
     public static function getCreateRouteTripStep(): Step
     {
         return Step::make('models.route_trips.label')
@@ -63,8 +69,56 @@ trait HasRouteFormFields
                     ->tabs([
                         static::getTabRouteTripToSchool(),
                         static::getTabRouteTripFromSchool()
-                    ])
+                    ]),
+                static::getRouteFeeStructureSection()
             ]);
+    }
+
+    public static function getRouteFeeStructureSection(): Section
+    {
+        return Section::make(fn() => __('models.routes.form.section.fee_structure'))
+            ->icon('fas-file-invoice-dollar')
+            ->schema([
+                TextInput::make('one_way_fee_amount')
+                    ->label('models.routes.one_way_fee_amount')
+                    ->translateLabel()
+                    ->belowContent(fn() => __('models.routes.form.below_content.one_way_fee_amount'))
+                    ->placeholder('0.00')
+                    ->prefix(Bazride::getCurrency())
+                    ->numeric()
+                    ->inputMode('decimal')
+                    ->step(10)
+                    ->trim()
+                    ->stripCharacters(','),
+                TextInput::make('round_trip_fee_amount')
+                    ->label('models.routes.round_trip_fee_amount')
+                    ->translateLabel()
+                    ->validationAttribute(__('models.routes.round_trip_fee_amount'))
+                    ->placeholder('0.00')
+                    ->prefix(Bazride::getCurrency())
+                    ->numeric()
+                    ->inputMode('decimal')
+                    ->step(10)
+                    ->trim()
+                    ->stripCharacters(',')
+                    ->required(),
+                Toggle::make('is_negotiable')
+                    ->label('models.routes.form.is_negotiable')
+                    ->translateLabel()
+                    ->default(false)
+                    ->onColor('success')
+                    ->offColor('danger')
+                    ->live()
+                    ->columnSpanFull(),
+                Textarea::make('negotiation_notes')
+                    ->label('models.routes.form.negotiation_notes')
+                    ->translateLabel()
+                    ->placeholder(fn() => __('models.routes.form.placeholder.negotiation_notes'))
+                    ->rows(3)
+                    ->columnSpanFull()
+                    ->visible(fn(Get $get) => $get('is_negotiable') === true)
+            ])
+            ->columns(2);
     }
 
     public static function getTabRouteTripToSchool(): Tabs\Tab
@@ -154,7 +208,9 @@ trait HasRouteFormFields
     {
         return TimePicker::make('eta')
             ->format('h:i A')
+            ->displayFormat('h:i A')
             ->seconds(false)
+            ->validationAttribute('ETA')
             ->required();
     }
 }

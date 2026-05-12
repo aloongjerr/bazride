@@ -167,6 +167,8 @@ return [
     'ulid' => 'The :attribute field must be a valid ULID.',
     'uuid' => 'The :attribute field must be a valid UUID.',
 
+    'amount' => 'The :attribute must be a valid amount.',
+
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Language Lines

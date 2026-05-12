@@ -25,6 +25,12 @@ class AsTime implements CastsAttributes
      */
     public function set(Model $model, string $key, mixed $value, array $attributes): mixed
     {
-        return Carbon::parse($value)->format('H:i:s');
+        if (! $value) {
+            return null;
+        }
+
+        // Simpan ke Database format: '13:25:00'
+        // Kita guna createFromFormat supaya Carbon tahu input asalnya adalah 12-jam
+        return Carbon::createFromFormat('h:i A', $value)->format('H:i:s');
     }
 }
