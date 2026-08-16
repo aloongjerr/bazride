@@ -1,0 +1,27 @@
+@import "../shared.css";
+
+@source '../../../../app/Filament/Provider/**/*';
+
+@source '../../../../resources/views/filament/provider/**/*';
+@source '../../../../resources/views/vendor/**/*';
+
+@source '../../../../vendor/jeffgreco13/filament-breezy/resources/**/*';
+@source '../../../../vendor/tapp/filament-progress-bar-column';
+
+
+
+.display-name-icon {
+    @apply inline-block text-gray-500 mx-2;
+}
+
+.route-list-fetch-area {
+    @apply flex flex-row gap-2 items-center;
+}
+
+
+
+
+
+.text-info {
+    @apply text-sky-600 dark:text-sky-400;
+}

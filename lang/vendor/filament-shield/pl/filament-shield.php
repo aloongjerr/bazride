@@ -12,7 +12,7 @@ return [
     'column.name' => 'Nazwa',
     'column.guard_name' => 'Nazwa Guarda',
     'column.team' => 'Zespół',
-    'column.roles' => 'Role',
+    'column.roles' => 'RoleEnum',
     'column.permissions' => 'Uprawnienia',
     'column.updated_at' => 'Data aktualizacji',
 
@@ -37,10 +37,10 @@ return [
     */
 
     'nav.group' => 'Filament Shield',
-    'nav.role.label' => 'Role',
+    'nav.role.label' => 'RoleEnum',
     'nav.role.icon' => 'heroicon-o-shield-check',
     'resource.label.role' => 'Rola',
-    'resource.label.roles' => 'Role',
+    'resource.label.roles' => 'RoleEnum',
 
     /*
     |--------------------------------------------------------------------------

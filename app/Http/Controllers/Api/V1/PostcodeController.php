@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Storage;
 class PostcodeController extends Controller
 {
     const FILE_URL = 'malaysia-postcodes/data/json/postcodes.json';
+
     /**
      * @param int|null $postcode
      * @return mixed
@@ -26,8 +27,23 @@ class PostcodeController extends Controller
     {
         $json = Storage::disk('json_data')->get(static::FILE_URL);
 
-        $data = collect(json_decode($json, true)['states'])->where('cities.postcodes', $postcode);
+        $states = collect(json_decode($json, true)['states']);
 
-        return $data;
+        $data = collect($states)->map(function ($state) use ($postcode) {
+            $cities = collect($state['cities'])->filter(function ($city) use ($postcode) {
+                return in_array($postcode, $city['postcodes']);
+            })->map(function ($city) use ($state) {
+                return $city['name'];
+            })->values();
+
+             return [
+                 'state' => $state['code'],
+                 'city' => $cities->first(),
+             ];
+        })->filter(function ($state) {
+            return !empty($state['city']) ;
+        })->first();
+
+        return response()->json($data);
     }
 }

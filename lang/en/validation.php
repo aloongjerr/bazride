@@ -167,6 +167,10 @@ return [
     'ulid' => 'The :attribute field must be a valid ULID.',
     'uuid' => 'The :attribute field must be a valid UUID.',
 
+    'amount' => 'The :attribute must be a valid amount.',
+    'unique_route' => 'This pickup location and destination combination already exists.',
+    'sufficient_vehicle_capacity' => 'The selected vehicle has :capacity seats but :used students are currently subscribed on the :segment segment.',
+
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Language Lines

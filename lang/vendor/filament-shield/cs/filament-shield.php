@@ -12,7 +12,7 @@ return [
     'column.name' => 'Název',
     'column.guard_name' => 'Název guardu',
     'column.team' => 'Tým',
-    'column.roles' => 'Role',
+    'column.roles' => 'RoleEnum',
     'column.permissions' => 'Oprávnění',
     'column.updated_at' => 'Změněno dne',
 
@@ -37,10 +37,10 @@ return [
     */
 
     'nav.group' => 'Filament Shield',
-    'nav.role.label' => 'Role',
+    'nav.role.label' => 'RoleEnum',
     'nav.role.icon' => 'heroicon-o-shield-check',
-    'resource.label.role' => 'Role',
-    'resource.label.roles' => 'Role',
+    'resource.label.role' => 'RoleEnum',
+    'resource.label.roles' => 'RoleEnum',
 
     /*
     |--------------------------------------------------------------------------
