@@ -4,7 +4,7 @@ namespace App\Filament\Guardian\Pages\Auth;
 
 use App\Models\Role;
 use App\Models\User;
-use Caresome\FilamentAuthDesigner\Pages\Auth\Register;
+use Filament\Auth\Pages\Register;
 use Filament\Pages\Page;
 use Illuminate\Database\Eloquent\Model;
 

@@ -4,11 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Facades\Bazride;
 use App\Filament\Guardian\Pages\Auth\GuardianRegister;
-use App\Filament\Provider\Pages\Auth\ProviderRegister;
 use App\Http\Middleware\Guardian\PendingGuardianInformation;
-use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
-use Caresome\FilamentAuthDesigner\Data\AuthPageConfig;
-use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
 use CraftForge\FilamentLanguageSwitcher\FilamentLanguageSwitcherPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -86,19 +82,6 @@ class GuardianPanelProvider extends PanelProvider
                         ['code' => 'ms', 'name' => 'Bahasa Malaysia', 'flag' => 'my'],
                     ])
                     ->showOnAuthPages(),
-                AuthDesignerPlugin::make()
-//                    TODO: Should fetch media from setting.
-                    ->defaults(fn(AuthPageConfig $config) => $config
-                        ->media(storage_public()->url('temp/provider-login.jpg'), 'BazRide.com')
-                        ->mediaPosition(MediaPosition::Cover)
-                        ->blur(6)
-                    )
-                    ->login()
-                    ->registration(fn(AuthPageConfig $config) => $config
-                        ->usingPage(GuardianRegister::class))
-                    ->passwordReset()
-                    ->emailVerification()
-                    ->themeToggle(),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)
