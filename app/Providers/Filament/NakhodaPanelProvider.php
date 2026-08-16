@@ -5,9 +5,6 @@ namespace App\Providers\Filament;
 use App\Enums\LocaleEnum;
 use App\Facades\Bazride;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
-use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
-use Caresome\FilamentAuthDesigner\Data\AuthPageConfig;
-use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
 use CraftForge\FilamentLanguageSwitcher\FilamentLanguageSwitcherPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -89,16 +86,6 @@ class NakhodaPanelProvider extends PanelProvider
                         ])->toArray();
                     })
                     ->showOnAuthPages(),
-                AuthDesignerPlugin::make()
-//                    TODO: Should fetch media from setting.
-                    ->defaults(fn(AuthPageConfig $config) => $config
-                        ->media(Storage::disk('public')->url('temp/nakhoda-login.jpg'), 'BazRide.com')
-                        ->mediaPosition(MediaPosition::Cover)
-                        ->blur(6))
-                    ->login()
-                    ->passwordReset()
-                    ->emailVerification()
-                    ->themeToggle(),
                 FilamentShieldPlugin::make()
                     ->navigationSort(92)
                     ->globallySearchable(false)
