@@ -2,16 +2,21 @@
 
 namespace App\Filament\Provider\Resources\Vehicles\Tables;
 
+use App\Enums\VehicleStatusEnum;
+use App\Filament\Actions\TableActionGroup;
 use App\Models\Vehicle;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Enums\IconPosition;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
+use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Tapp\FilamentProgressBarColumn\Tables\Columns\ProgressBarColumn;
@@ -38,9 +43,19 @@ class VehiclesTable
                         ]),
 
                     ]),
-                    TextColumn::make('status')
+                    SelectColumn::make('status')
+                        ->options(VehicleStatusEnum::class)
+                        ->native(false)
+                        ->selectablePlaceholder(false)
                         ->grow(false)
-                ]),
+                        ->afterStateUpdated(function () {
+                            Notification::make()
+                                ->success()
+                                ->title(__('filament-panels::resources/pages/edit-record.notifications.saved.title'))
+                                ->send();
+                        }),
+                ])
+                ->from('sm'),
             ])
             ->filters([
                 //
@@ -54,6 +69,6 @@ class VehiclesTable
                     DeleteBulkAction::make(),
                 ]),
             ])
-            ->modifyQueryUsing(fn(Builder $query) => $query->isOwned());
+            ->modifyQueryUsing(fn(Builder $query) => $query->ownedByProvider());
     }
 }

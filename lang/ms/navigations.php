@@ -4,6 +4,15 @@ return [
     'groups' => [
         'application' => 'Aplikasi',
         'services' => 'Servis',
-        'managements' => 'Pengurusan',
+        'operations' => 'Operasi',
+
+        'child_management' => 'Pengurusan Anak',
+
+        'guardian' => [
+            'subscriptions' => 'Langganan',
+        ],
+        'provider' => [
+            'operations' => 'Operasi'
+        ]
     ]
 ];

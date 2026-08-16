@@ -1,0 +1,440 @@
+[
+  {
+    "name": "MAKTAB ADABI MAHARANI",
+    "postcode": 84000,
+    "city": "Muar",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PARAGON",
+    "postcode": 81750,
+    "city": "Masai",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SERI CAHAYA",
+    "postcode": 81750,
+    "city": "Masai",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SERI OMEGA",
+    "postcode": 81400,
+    "city": "Senai",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SERI TENBY SETIA ECO GARDENS",
+    "postcode": 81550,
+    "city": "Johor Bahru",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI ARA",
+    "postcode": 80200,
+    "city": "Johor Bahru",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI SUTERA, JOHOR BHARU",
+    "postcode": 81000,
+    "city": "Kulai",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TIONG NAM",
+    "postcode": 83300,
+    "city": "Sri Gading",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH WILFORD",
+    "postcode": 81100,
+    "city": "Johor Bahru",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH LANGKASUKA",
+    "postcode": "08800",
+    "city": "Gurun",
+    "state": "KDH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH T.M",
+    "postcode": "05150",
+    "city": "Alor Setar",
+    "state": "KDH"
+  },
+  {
+    "name": "INSTITUT PENDIDIKAN",
+    "postcode": 15300,
+    "city": "Kota Bharu",
+    "state": "KTN"
+  },
+  {
+    "name": "INSTITUT ZA'BA PASIR MAS",
+    "postcode": 17000,
+    "city": "Pasir Mas",
+    "state": "KTN"
+  },
+  {
+    "name": "SEKOLAH ADABI PASIR PUTEH",
+    "postcode": 16800,
+    "city": "Pasir Puteh",
+    "state": "KTN"
+  },
+  {
+    "name": "KOLEJ YAYASAN SAAD",
+    "postcode": 76100,
+    "city": "Alor Gajah",
+    "state": "MLK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH MATRIX, SEREMBAN",
+    "postcode": 71950,
+    "city": "Bandar Sri Sendayan",
+    "state": "NSN"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI PELANGI",
+    "postcode": 70200,
+    "city": "Seremban",
+    "state": "NSN"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI UCSI SPRINGHILL, PORT DICKSON",
+    "postcode": 71010,
+    "city": "Port Dickson",
+    "state": "NSN"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SUMMIT 2",
+    "postcode": 70300,
+    "city": "Seremban",
+    "state": "NSN"
+  },
+  {
+    "name": "SEKOLAH METHODIST WESLEY",
+    "postcode": 70000,
+    "city": "Seremban",
+    "state": "NSN"
+  },
+  {
+    "name": "MAKTAB ADABI KUANTAN",
+    "postcode": 25150,
+    "city": "Kuantan",
+    "state": "PHG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHONG HWA",
+    "postcode": 25150,
+    "city": "Kuantan",
+    "state": "PHG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TENBY IPOH",
+    "postcode": 30020,
+    "city": "Ipoh",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH METHODIST WESLEY IPOH",
+    "postcode": 30100,
+    "city": "Ipoh",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH NORTHERN LIGHTS",
+    "postcode": 14100,
+    "city": "Simpang Ampat",
+    "state": "PNG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI TENBY",
+    "postcode": 11200,
+    "city": "Tanjung Bungah",
+    "state": "PNG"
+  },
+  {
+    "name": "MAKTAB NASIONAL",
+    "postcode": 88847,
+    "city": "Kota Kinabalu",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH ADVENT GOSHEN",
+    "postcode": 89107,
+    "city": "Kota Marudu",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH ADVENT TAMPARULI (SABAH)",
+    "postcode": 89257,
+    "city": "Tamparuli",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI PELANGI",
+    "postcode": 91100,
+    "city": "Lahad Datu",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SWASTA AS-SALAM",
+    "postcode": 90000,
+    "city": "Sandakan",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SWASTA SERI INSAN",
+    "postcode": 88450,
+    "city": "Kota Kinabalu",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH VISI, SANDAKAN",
+    "postcode": 90000,
+    "city": "Sandakan",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH VISI, TAWAU",
+    "postcode": 91000,
+    "city": "Tawau",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH LODGE",
+    "postcode": 93350,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI KNEWTON, MIRI SARAWAK",
+    "postcode": 98000,
+    "city": "Miri",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SUNNY HILL",
+    "postcode": 93250,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SWASTA ST. JOSEPH, KUCHING",
+    "postcode": 93400,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TUNKU PUTRA - HELP",
+    "postcode": 93350,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH METHODIST WESLEY KLANG",
+    "postcode": 41000,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH ABEDEEN",
+    "postcode": 63000,
+    "city": "Cyberjaya",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH AZ-ZAHRAWI",
+    "postcode": 42300,
+    "city": "Bandar Puncak Alam",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH BESTARI ASIA PACIFIC",
+    "postcode": 47200,
+    "city": "Subang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PENINSULA",
+    "postcode": 40170,
+    "city": "Shah Alam",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH RAFFLESIA PUCHONG",
+    "postcode": 47100,
+    "city": "Puchong",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SERI CAHAYA",
+    "postcode": 40250,
+    "city": "Shah Alam",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SETIA BUDI",
+    "postcode": 53100,
+    "city": "Gombak",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI CEMPAKA CHERAS",
+    "postcode": 43200,
+    "city": "Cheras",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI KDU",
+    "postcode": 47810,
+    "city": "Petaling Jaya",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI KNEWTON",
+    "postcode": 48000,
+    "city": "Rawang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI KUALA LUMPUR",
+    "postcode": 47500,
+    "city": "Subang Jaya",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI SPRINGGATE",
+    "postcode": 43200,
+    "city": "Hulu Langat",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI TENBY SETIA ECOPARK SHAH ALAM",
+    "postcode": 40170,
+    "city": "Shah Alam",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI UCSI",
+    "postcode": 47500,
+    "city": "Subang Jaya",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TINTA",
+    "postcode": 40150,
+    "city": "Shah Alam",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH UNIVERSAL HUA XIA",
+    "postcode": 43300,
+    "city": "Seri Kembangan",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH WESLEY METHODIST",
+    "postcode": 47000,
+    "city": "Sungai Buloh",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH ZENITH",
+    "postcode": 41200,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH SERI SURIA (MENENGAH)",
+    "postcode": 43100,
+    "city": "Hulu Langat",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH SRI ACMAR (MENENGAH)",
+    "postcode": 41150,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH SRI BESTARI (MENENGAH)",
+    "postcode": 52200,
+    "city": "Bandar Sri Damansara",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH SRI LETHIA (MENENGAH)",
+    "postcode": 41000,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH SRI MURNI (MENENGAH)",
+    "postcode": 43200,
+    "city": "Cheras",
+    "state": "SGR"
+  },
+  {
+    "name": "PUSAT PENDIDIKAN YAYASAN TERENGGANU (BESUT)",
+    "postcode": 22200,
+    "city": "Kampung Raja",
+    "state": "TRG"
+  },
+  {
+    "name": "PUSAT PENDIDIKAN YAYASAN TRG (KUALA BERANG)",
+    "postcode": 21800,
+    "city": "Ajil",
+    "state": "TRG"
+  },
+  {
+    "name": "SEK MEN IMTIAZ YAYASAN TERENGGANU KUALA NERUS",
+    "postcode": 21300,
+    "city": "Kuala Nerus",
+    "state": "TRG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH IMTIAZ YAYASAN TERENGGANU MARANG",
+    "postcode": 21040,
+    "city": "Marang",
+    "state": "TRG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI SHOWME",
+    "postcode": 21300,
+    "city": "Seberang Takir",
+    "state": "TRG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI PINE HILLS",
+    "postcode": 56100,
+    "city": "Cheras",
+    "state": "KUL"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI UCSI",
+    "postcode": 56000,
+    "city": "Cheras",
+    "state": "KUL"
+  },
+  {
+    "name": "SEKOLAH MENENGAH STELLA MARIS",
+    "postcode": 50150,
+    "city": "Kuala Lumpur",
+    "state": "KUL"
+  },
+  {
+    "name": "SEKOLAH METHODIST WESLEY KUALA LUMPUR",
+    "postcode": 51000,
+    "city": "Kuala Lumpur",
+    "state": "KUL"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SRI LABUAN",
+    "postcode": 87008,
+    "city": "Labuan",
+    "state": "LBN"
+  }
+]

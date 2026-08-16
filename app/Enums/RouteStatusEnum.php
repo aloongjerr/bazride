@@ -6,7 +6,6 @@ use BackedEnum;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
-use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 
 enum RouteStatusEnum: int implements HasLabel, HasIcon, HasColor
@@ -25,8 +24,8 @@ enum RouteStatusEnum: int implements HasLabel, HasIcon, HasColor
     public function getIcon(): string|BackedEnum|Htmlable|null
     {
         return match ($this) {
-            self::ACTIVE => Heroicon::OutlinedCheckCircle,
-            self::INACTIVE => Heroicon::OutlinedXCircle,
+            self::ACTIVE => 'mdi-check-circle-outline',
+            self::INACTIVE => 'mdi-close-circle-outline',
         };
     }
 
@@ -35,6 +34,22 @@ enum RouteStatusEnum: int implements HasLabel, HasIcon, HasColor
         return match ($this) {
             self::ACTIVE => __('Active'),
             self::INACTIVE => __('Inactive'),
+        };
+    }
+
+    public function getActionLabel(): string|Htmlable|null
+    {
+        return match ($this) {
+            self::ACTIVE => __('Activate'),
+            self::INACTIVE => __('Deactivate'),
+        };
+    }
+
+    public function toggle(): RouteStatusEnum
+    {
+        return match ($this) {
+            self::ACTIVE => self::INACTIVE,
+            self::INACTIVE => self::ACTIVE,
         };
     }
 }

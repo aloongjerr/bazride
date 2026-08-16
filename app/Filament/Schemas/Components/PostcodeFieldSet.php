@@ -20,6 +20,9 @@ class PostcodeFieldSet extends FusedGroup
     protected TextInput $city_field;
     protected Select $state_field;
 
+    protected array $prepend_schema = [];
+    protected array $append_schema = [];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -37,32 +40,30 @@ class PostcodeFieldSet extends FusedGroup
     protected function getSchema(): array
     {
         return [
+            ...$this->prepend_schema,
             $this->postcode_field,
             $this->city_field,
             $this->state_field,
+            ...$this->append_schema
         ];
     }
 
-    public function pushFields(array | Closure $fields): static
+    public function appendSchema(array | Closure $fields): static
     {
-        $push_fields = $this->evaluate($fields);
+        $append_components  = $this->evaluate($fields);
 
-        $this->schema([
-            ...$this->getSchema(),
-            ...$push_fields
-        ]);
+        $this->append_schema = $append_components;
+        $this->schema($this->getSchema());
 
         return $this;
     }
 
-    public function unshiftFields(array | Closure $fields): static
+    public function prependSchema(array | Closure $fields): static
     {
-        $unshift_fields = $this->evaluate($fields);
+        $prepend_components = $this->evaluate($fields);
 
-        $this->schema([
-            ...$unshift_fields,
-            ...$this->getSchema()
-        ]);
+        $this->prepend_schema = $prepend_components;
+        $this->schema($this->getSchema());
 
         return $this;
     }
@@ -106,7 +107,7 @@ class PostcodeFieldSet extends FusedGroup
             ->numeric()
             ->length(5)
             ->live(true)
-            ->afterStateUpdated(fn(Set $set, ?string $state) => static::handlePostcodeStateUpdate($set, $state));
+            ->afterStateUpdated(fn(Set $set, ?string $state) => $this->handlePostcodeStateUpdate($set, $state));
     }
 
     protected function cityField(): TextInput
@@ -123,12 +124,13 @@ class PostcodeFieldSet extends FusedGroup
             ->label(fn() => 'components.postcode_field_set.state.label')
             ->options(MalaysiaStateEnum::class)
             ->placeholder(__('components.postcode_field_set.state.label'))
+            ->searchable()
             ->columnSpanFull();
     }
 
     public function markAsRequired(bool | Closure | null $condition = true): static
     {
-        $this->isMarkedAsRequired = $condition;
+        $this->isMarkedAsRequired = $this->evaluate($condition);
 
         $this->postcode_field->required($this->isMarkedAsRequired());
         $this->city_field->required($this->isMarkedAsRequired());

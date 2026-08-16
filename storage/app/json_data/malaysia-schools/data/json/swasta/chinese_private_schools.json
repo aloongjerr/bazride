@@ -1,0 +1,362 @@
+[
+  {
+    "name": "SEKOLAH MENENGAH CHONG HWA KLUANG",
+    "postcode": 86000,
+    "city": "Kluang",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHONG HWA RENGIT",
+    "postcode": 83100,
+    "city": "Rengit",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CINA BATU PAHAT",
+    "postcode": 83000,
+    "city": "Batu Pahat",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CINA YONG PENG",
+    "postcode": 83700,
+    "city": "Yong Peng",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PEI CHUN PONTIAN",
+    "postcode": 82000,
+    "city": "Pontian",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PERSENDIRIAN PEI HWA",
+    "postcode": 84400,
+    "city": "Ledang",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH TINGGI CHUNG HWA MUAR",
+    "postcode": 84000,
+    "city": "Muar",
+    "state": "JHR"
+  },
+  {
+    "name": "SM FOON YEW JOHOR BAHRU",
+    "postcode": 80300,
+    "city": "Johor Bahru",
+    "state": "JHR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH KEAT HWA (PERSENDIRIAN)",
+    "postcode": "05050",
+    "city": "Alor Setar",
+    "state": "KDH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SIN MIN (PERSENDIRIAN) ALOR SETAR",
+    "postcode": "05400",
+    "city": "Alor Setar",
+    "state": "KDH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SIN MIN (PERSENDIRIAN) SG. PETANI",
+    "postcode": "08000",
+    "city": "Sungai Petani",
+    "state": "KDH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PERSENDIRIAN CHUNG HWA",
+    "postcode": 16450,
+    "city": "Ketereh",
+    "state": "KTN"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PAY FONG",
+    "postcode": 75300,
+    "city": "Melaka",
+    "state": "MLK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHUNG HUA PORT DICKSON",
+    "postcode": 71000,
+    "city": "Port Dickson",
+    "state": "NSN"
+  },
+  {
+    "name": "SEKOLAH TINGGI CHUNG HUA SEREMBAN",
+    "postcode": 70200,
+    "city": "Seremban",
+    "state": "NSN"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PEI YUAN (PERSENDIRIAN)",
+    "postcode": 31900,
+    "city": "Kampar",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH POI LAM (PERSENDIRIAN)",
+    "postcode": 31500,
+    "city": "Lahat",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SAN MIN (PERSENDIRIAN)",
+    "postcode": 36000,
+    "city": "Teluk Intan",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH SHEN JAI (PERSENDIRIAN)",
+    "postcode": 31300,
+    "city": "Ipoh",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TSUNG WAH (PERSENDIRIAN)",
+    "postcode": 33000,
+    "city": "Kuala Kangsar",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH YIK CHING (PERSENDIRIAN)",
+    "postcode": 34900,
+    "city": "Pantai Remis",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH YUK CHOY (SUWA)",
+    "postcode": 30020,
+    "city": "Ipoh",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH TINGGI HUA LIAN (PERSENDIRIAN)",
+    "postcode": 34000,
+    "city": "Taiping",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH TINGGI NAN HWA (PERSENDIRIAN)",
+    "postcode": 32400,
+    "city": "Ayer Tawar",
+    "state": "PRK"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHUNG LING (PERSENDIRIAN)",
+    "postcode": 11400,
+    "city": "Air Itam",
+    "state": "PNG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH HAN CHIANG (PERSENDIRIAN)",
+    "postcode": 11600,
+    "city": "George Town",
+    "state": "PNG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH JIT SIN (PERSENDIRIAN)",
+    "postcode": 14000,
+    "city": "Bukit Mertajam",
+    "state": "PNG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PEREMPUAN CINA (PERSENDIRIAN)",
+    "postcode": 10350,
+    "city": "Pulau Pinang",
+    "state": "PNG"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PHOR TAY PERSENDIRIAN",
+    "postcode": 10250,
+    "city": "George Town",
+    "state": "PNG"
+  },
+  {
+    "name": "BEAUFORT MIDDLE SCHOOL",
+    "postcode": 89807,
+    "city": "Beaufort",
+    "state": "SBH"
+  },
+  {
+    "name": "PAPAR MIDDLE SCHOOL",
+    "postcode": 89608,
+    "city": "Papar",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH KIAN KOK",
+    "postcode": 88810,
+    "city": "Kota Kinabalu",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH LAHAD DATU",
+    "postcode": 91112,
+    "city": "Lahad Datu",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PEI TSIN",
+    "postcode": 89058,
+    "city": "Kudat",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TSHUNG TSIN SABAH",
+    "postcode": 88300,
+    "city": "Kota Kinabalu",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TSHUNG TSIN TENOM",
+    "postcode": 89908,
+    "city": "Tenom",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH YU YUAN",
+    "postcode": 90000,
+    "city": "Sandakan",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH TINGGI CINA SABAH",
+    "postcode": 91007,
+    "city": "Tawau",
+    "state": "SBH"
+  },
+  {
+    "name": "SEKOLAH MENENGAH AWAM SERIAN",
+    "postcode": 94707,
+    "city": "Serian",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHUNG HUA NO.1",
+    "postcode": 93450,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHUNG HUA NO.3",
+    "postcode": 93300,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHUNG HUA NO.4",
+    "postcode": 93400,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CITIZEN",
+    "postcode": 96000,
+    "city": "Sibu",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH GUONG MING",
+    "postcode": 96000,
+    "city": "Sibu",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH JALAN RIAM",
+    "postcode": 98000,
+    "city": "Miri",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH KAI DEE",
+    "postcode": 97000,
+    "city": "Bintulu",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH KATHOLIK",
+    "postcode": 96007,
+    "city": "Sibu",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH KIANG HIN",
+    "postcode": 96008,
+    "city": "Sibu",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH MIN LIT",
+    "postcode": 93250,
+    "city": "Kuching",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH MING LIK, SARIKEI",
+    "postcode": 96100,
+    "city": "Sarikei",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PEI MIN",
+    "postcode": 98000,
+    "city": "Miri",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH WONG NAI SIONG",
+    "postcode": 96008,
+    "city": "Sibu",
+    "state": "SRW"
+  },
+  {
+    "name": "SEKOLAH MENENGAH HIN HUA",
+    "postcode": 41200,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PERSENDIRIAN CINA CHUNG HUA",
+    "postcode": 41000,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PERSENDIRIAN KWANG HUA KLANG",
+    "postcode": 41150,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH PIN HWA",
+    "postcode": 41400,
+    "city": "Klang",
+    "state": "SGR"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CHONG HWA KUALA LUMPUR",
+    "postcode": 51100,
+    "city": "Kuala Lumpur",
+    "state": "KUL"
+  },
+  {
+    "name": "SEKOLAH MENENGAH CONFUCIAN (PERSENDIRIAN)",
+    "postcode": 50150,
+    "city": "Kuala Lumpur",
+    "state": "KUL"
+  },
+  {
+    "name": "SEKOLAH MENENGAH KUEN CHENG",
+    "postcode": 50460,
+    "city": "Kuala Lumpur",
+    "state": "KUL"
+  },
+  {
+    "name": "SEKOLAH MENENGAH TSUN JIN",
+    "postcode": 55200,
+    "city": "Kuala Lumpur",
+    "state": "KUL"
+  }
+]

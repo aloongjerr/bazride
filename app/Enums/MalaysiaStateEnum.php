@@ -41,8 +41,8 @@ enum MalaysiaStateEnum: string implements HasLabel
             self::SELANGOR => 'Selangor',
             self::TERENGGANU => 'Terengganu',
             self::WP_KUALA_LUMPUR => 'W.P. Kuala Lumpur',
-            self::WP_LABUAN => 'WP.L.P. Labuan',
-            self::WP_PUTRAJAYA => 'WP.P. Putrajaya',
+            self::WP_LABUAN => 'W.P. Labuan',
+            self::WP_PUTRAJAYA => 'W.P. Putrajaya',
         };
     }
 }

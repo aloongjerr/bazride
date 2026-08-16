@@ -169,6 +169,8 @@ return [
     'uuid' => 'Ruangan :attribute mesti UUID yang sah.',
 
     'amount' => 'Ruangan :attribute mesti amaun yang sah.',
+    'unique_route' => 'Gabungan lokasi pengambilan dan destinasi ini sudah wujud.',
+    'sufficient_vehicle_capacity' => 'Kenderaan yang dipilih mempunyai :capacity kerusi tetapi :used pelajar sedang melanggan pada segmen :segment.',
 
     /*
     |--------------------------------------------------------------------------

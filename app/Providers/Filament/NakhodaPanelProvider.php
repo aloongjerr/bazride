@@ -26,6 +26,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
+use Wezlo\FilamentModalNotifications\FilamentModalNotificationsPlugin;
 
 class NakhodaPanelProvider extends PanelProvider
 {
@@ -122,7 +123,9 @@ class NakhodaPanelProvider extends PanelProvider
                         slug: 'profile' // Sets the slug for the profile page (default = 'my-profile')
                     )
                     ->enableTwoFactorAuthentication()
-                    ->enableBrowserSessions()
+                    ->enableBrowserSessions(),
+                FilamentModalNotificationsPlugin::make(),
+
             ])
             ->unsavedChangesAlerts();
     }

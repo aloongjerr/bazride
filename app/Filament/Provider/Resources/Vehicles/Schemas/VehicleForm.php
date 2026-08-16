@@ -18,29 +18,31 @@ class VehicleForm
     {
 
         return $schema
-            ->components([
-                TextInput::make('plate_no')
-                    ->label('models.vehicles.plate_no')
-                    ->translateLabel()
-                    ->placeholder(fn() => __('models.vehicles.form.plate_number_placeholder'))
-                    ->required(),
-                Select::make('type')
-                    ->label('models.vehicles.type')
-                    ->translateLabel()
-                    ->options(VehicleTypeEnum::class)
-                    ->required(),
-                TextInput::make('seat_capacity')
-                    ->label('models.vehicles.seat_capacity')
-                    ->translateLabel()
-                    ->prefixIcon('mdi-seat')
-                    ->integer()
-                    ->default(15)
-                    ->required(),
-                Select::make('status')
-                    ->options(VehicleStatusEnum::class)
-                    ->default(VehicleStatusEnum::ACTIVE)
-                    ->required(),
-            ])
+            ->components(static::getFormComponents())
             ->columns(2);
+    }
+
+    public static function getFormComponents():array
+    {
+        return [
+            TextInput::make('plate_no')
+                ->label('models.vehicles.plate_no')
+                ->translateLabel()
+                ->placeholder(fn() => __('models.vehicles.form.plate_number_placeholder'))
+                ->required(),
+            Select::make('type')
+                ->label('models.vehicles.type')
+                ->translateLabel()
+                ->options(VehicleTypeEnum::class)
+                ->native(false)
+                ->required(),
+            TextInput::make('seat_capacity')
+                ->label('models.vehicles.seat_capacity')
+                ->translateLabel()
+                ->prefixIcon('mdi-seat')
+                ->integer()
+                ->default(15)
+                ->required(),
+        ];
     }
 }

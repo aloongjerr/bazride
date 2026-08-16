@@ -3,36 +3,37 @@
 namespace App\Models;
 
 use App\Casts\AsCurrency;
-use App\Casts\AsTime;
 use App\Enums\RouteStatusEnum;
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Traits\HasProviderOwnership;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property string $display_name
- * @property FetchArea $fetch_area
- * @property Destination $destination
+ * @property string $name
  * @property Provider $provider
- * @property integer $capacity
- * @property array $fee_structure
+ * @property Location $location
+ * @property Destination $destination
+ * @property boolean $is_negotiable
+ * @property RouteStatusEnum $status
  */
 class Route extends Model
 {
-    protected $with = [
-        'provider',
-    ];
+    use HasProviderOwnership;
+
+    protected $with = [];
 
     protected $fillable = [
-        'provider_id',
-        'vehicle_id',
         'name',
-        'user_id',
+        'provider_id',
+        'location_id',
+        'destination_id',
         'one_way_fee_amount',
         'round_trip_fee_amount',
         'is_negotiable',
         'negotiation_notes',
+        'remarks',
         'status',
     ];
 
@@ -42,22 +43,37 @@ class Route extends Model
             'one_way_fee_amount' => AsCurrency::class,
             'round_trip_fee_amount' => AsCurrency::class,
             'is_negotiable' => 'boolean',
+            'route_order' => 'integer',
             'status' => RouteStatusEnum::class,
         ];
     }
 
-    public function vehicle(): BelongsTo
+    public function location(): BelongsTo
     {
-        return $this->belongsTo(Vehicle::class);
+        return $this->belongsTo(Location::class);
     }
 
-    public function provider(): BelongsTo
+    public function destination(): BelongsTo
     {
-        return $this->belongsTo(Provider::class);
+        return $this->belongsTo(Destination::class);
     }
 
-    public function route_trips(): HasMany
+    public function routeSchedules(): HasMany
     {
-        return $this->hasMany(RouteTrip::class);
+        return $this->hasMany(RouteSchedule::class)
+            ->chaperone();
     }
+
+    public function routeScheduleStops(): HasMany
+    {
+        return $this->hasMany(RouteScheduleStop::class)
+            ->chaperone();
+    }
+
+    public function routeSubscriptions(): HasMany
+    {
+        return $this->hasMany(RouteSubscription::class)
+            ->chaperone();
+    }
+
 }

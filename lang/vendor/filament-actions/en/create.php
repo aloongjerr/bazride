@@ -4,11 +4,11 @@ return [
 
     'single' => [
 
-        'label' => 'New :label',
+        'label' => 'Add :label',
 
         'modal' => [
 
-            'heading' => 'Create :label',
+            'heading' => 'Add :label',
 
             'actions' => [
 

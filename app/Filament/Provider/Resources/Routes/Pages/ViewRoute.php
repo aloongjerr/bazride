@@ -19,10 +19,4 @@ class ViewRoute extends ViewRecord
             EditAction::make(),
         ];
     }
-
-    public function getTitle(): string|Htmlable
-    {
-        $route = $this->getRecord();
-        return new HtmlString(Blade::render($route->display_name));
-    }
 }

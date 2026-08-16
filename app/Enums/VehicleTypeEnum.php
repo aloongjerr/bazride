@@ -2,10 +2,12 @@
 
 namespace App\Enums;
 
+use BackedEnum;
+use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum VehicleTypeEnum: string implements HasLabel
+enum VehicleTypeEnum: string implements HasLabel, HasIcon
 {
     case VAN = 'van';
     case SCHOOL_VAN = 'school_van';
@@ -16,4 +18,13 @@ enum VehicleTypeEnum: string implements HasLabel
     {
         return __("models.vehicles.enums.type.{$this->value}");
     }
+
+    public function getIcon(): string|BackedEnum|Htmlable|null
+    {
+        return match ($this) {
+            self::VAN, self::SCHOOL_VAN => 'mdi-van-passenger',
+            self::BUS, self::MINI_BUS => 'mdi-bus-side',
+        };
+    }
+
 }

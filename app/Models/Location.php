@@ -2,31 +2,28 @@
 
 namespace App\Models;
 
-use App\Enums\LocationTypeEnum;
 use App\Enums\MalaysiaStateEnum;
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Traits\HasPostcodeOptionLabel;
+use App\Traits\HasProviderOwnership;
+use Ashiqfardus\LaravelFuzzySearch\Traits\Searchable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * @property string $name
- * @property LocationTypeEnum $type
- * @property integer $postcode
+ * @property string $postcode
  * @property string $city
  * @property MalaysiaStateEnum $state
+ * @property int $provider_id
+ * @property Provider $provider
  */
 class Location extends Model
 {
-    protected $appends = ['option_label'];
-
-    protected $with = [
-        'provider',
-    ];
+    use HasPostcodeOptionLabel, HasProviderOwnership, Searchable;
 
     protected $fillable = [
         'name',
-        'type',
         'postcode',
         'city',
         'state',
@@ -35,30 +32,30 @@ class Location extends Model
         'provider_id',
     ];
 
+    protected array $searchable = [
+        'columns' => [
+            'name' => 10,
+        ],
+        'algorithm' => 'levenshtein',
+        'typo_tolerance' => 3,
+    ];
+
     protected function casts(): array
     {
         return [
-            'type' => LocationTypeEnum::class,
-            'postcode' => 'integer',
             'state' => MalaysiaStateEnum::class,
         ];
     }
 
-    public function provider():BelongsTo
+    public function routes(): HasMany
     {
-        return $this->belongsTo(Provider::class);
+        return $this->hasMany(Route::class)
+            ->chaperone();
     }
 
-    public function route_stops(): HasMany
+    public function routeScheduleStops(): MorphMany
     {
-        return $this->hasMany(RouteStop::class);
+        return $this->morphMany(RouteScheduleStop::class, 'pointable');
     }
 
-    protected function optionLabel(): Attribute
-    {
-        return new Attribute(
-            get: fn() => "<div>{$this->name}</div><span class='text-gray-600 dark:text-gray-400'>{$this->city}, {$this->state->getLabel()}</span>"
-
-        );
-    }
 }

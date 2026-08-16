@@ -5,6 +5,7 @@ namespace App\Filament\Provider\Resources\Vehicles\Pages;
 use App\Filament\Provider\Resources\Vehicles\VehicleResource;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
+use Illuminate\Contracts\Support\Htmlable;
 
 class ViewVehicle extends ViewRecord
 {
@@ -15,5 +16,10 @@ class ViewVehicle extends ViewRecord
         return [
             EditAction::make(),
         ];
+    }
+
+    public function getTitle(): string|Htmlable
+    {
+        return '';
     }
 }

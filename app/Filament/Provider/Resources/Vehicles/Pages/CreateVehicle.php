@@ -2,6 +2,7 @@
 
 namespace App\Filament\Provider\Resources\Vehicles\Pages;
 
+use App\Data\Vehicle\VehicleData;
 use App\Filament\Provider\Resources\Vehicles\VehicleResource;
 use Filament\Facades\Filament;
 use Filament\Resources\Pages\CreateRecord;
@@ -15,13 +16,6 @@ class CreateVehicle extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        $data['provider_id'] = Filament::auth()->user()->provider->getKey();
-
-        return $data;
-    }
-
-    protected function getRedirectUrl(): string
-    {
-        return $this->getResource()::getUrl('index');
+        return VehicleData::prepareForCreate($data);
     }
 }

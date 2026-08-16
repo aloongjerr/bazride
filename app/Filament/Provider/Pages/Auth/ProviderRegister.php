@@ -5,11 +5,6 @@ namespace App\Filament\Provider\Pages\Auth;
 use App\Models\Role;
 use App\Models\User;
 use Caresome\FilamentAuthDesigner\Pages\Auth\Register;
-use Filament\Forms\Components\TextInput;
-use Filament\Pages\Page;
-use Filament\Schemas\Components\Component;
-use Filament\Schemas\Components\Section;
-use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
 
 class ProviderRegister extends Register
