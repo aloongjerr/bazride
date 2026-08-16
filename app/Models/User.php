@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Traits\HasGuardianRole;
 use App\Traits\HasProviderRole;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
@@ -17,10 +18,11 @@ use Spatie\Permission\Traits\HasRoles;
 
 /**
  * @property Provider $provider
+ * @property Guardian $guardian
  */
 class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerifyEmail
 {
-    use HasFactory, Notifiable, HasRoles, TwoFactorAuthenticatable, HasProviderRole;
+    use HasFactory, Notifiable, HasRoles, TwoFactorAuthenticatable, HasProviderRole, HasGuardianRole;
 
     /**
      * The attributes that are mass assignable.
@@ -72,4 +74,5 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
             default => true,
         };
     }
+
 }

@@ -14,6 +14,7 @@ trait HasProviderRole
 
     public function provider() : HasOne
     {
-        return $this->hasOne(Provider::class);
+        return $this->hasOne(Provider::class)
+            ->chaperone();
     }
 }

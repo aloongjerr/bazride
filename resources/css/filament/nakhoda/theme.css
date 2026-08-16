@@ -1,6 +1,17 @@
-@import '../../../../vendor/filament/filament/resources/css/theme.css';
-
+@import "../shared.css";
+@plugin '@tailwindcss/typography';
 @source '../../../../app/Filament/**/*';
+
 @source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/vendor/**/*';
 
 @source '../../../../vendor/jeffgreco13/filament-breezy/resources/**/*';
+@source '../../../../vendor/tapp/filament-progress-bar-column';
+
+
+
+.rich-renderer {
+    @apply max-w-none prose prose-headings:mt-0 prose-p:mt-0 prose-ul:mt-0 prose-li:mt-0 dark:prose-invert;
+}
+
+

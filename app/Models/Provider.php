@@ -2,29 +2,93 @@
 
 namespace App\Models;
 
-use App\Enums\ProviderType;
+use App\Enums\MalaysiaStateEnum;
+use App\Enums\ProviderTypeEnum;
+use App\Enums\UserStatusEnum;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property User $user
+ * @property ProviderTypeEnum $type
+ * @property integer $postcode
+ * @property string $city
+ * @property MalaysiaStateEnum $state
+ * @property Collection $routes
+ */
 class Provider extends Model
 {
+    protected $with = [];
+
     protected $fillable = [
+        'user_id',
         'type',
         'business_name',
-        'business_ssm',
-        'business_address',
+        'ssm',
+        'address',
+        'postcode',
+        'city',
+        'state',
+        'phone',
+        'fax',
+        'website',
+        'tnc_accepted',
+        'legal_document_id',
+        'status',
     ];
 
     protected function casts(): array
     {
         return [
-            'type' => ProviderType::class,
-            'password' => 'hashed',
+            'type' => ProviderTypeEnum::class,
+            'postcode' => 'integer',
+            'state' => MalaysiaStateEnum::class,
+            'tnc_accepted' => 'boolean',
+            'status' => UserStatusEnum::class,
         ];
+    }
+
+    #[Scope]
+    public function active(Builder $query):void
+    {
+        $query->where('status', UserStatusEnum::ACTIVE);
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function legalDocument(): BelongsTo
+    {
+        return $this->belongsTo(LegalDocument::class);
+    }
+
+    public function routes(): HasMany
+    {
+        return $this->hasMany(Route::class)
+            ->chaperone();
+    }
+
+    public function locations(): HasMany
+    {
+        return $this->hasMany(Location::class)
+            ->chaperone();
+    }
+
+    public function routeSchedules(): HasMany
+    {
+        return $this->hasMany(RouteSchedule::class)
+            ->chaperone();
+    }
+
+    public function routeSubscriptions(): HasMany
+    {
+        return $this->hasMany(RouteSubscription::class)
+            ->chaperone();
     }
 }

@@ -28,6 +28,12 @@ return [
     |
     */
 
+    'bootable_disks' => [
+        'assets',
+        'json_data',
+        'public',
+    ],
+
     'disks' => [
 
         'local' => [
@@ -62,6 +68,14 @@ return [
             'throw' => false,
             'report' => false,
         ],
+        'media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/media'),
+            'url' => '/media',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
@@ -92,6 +106,7 @@ return [
         public_path('assets') => storage_path('app/assets'),
         public_path('storage') => storage_path('app/public'),
         public_path('json_data') => storage_path('app/json_data'),
+        public_path('media') => storage_path('app/public/media'),
     ],
 
 ];

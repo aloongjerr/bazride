@@ -6,13 +6,30 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
-        "bezhansalleh/filament-shield": "^4.0",
+        "php": "^8.3",
+        "abdulmajeed-jamaan/filament-translatable-tabs": "^4.0",
+        "ashiqfardus/laravel-fuzzy-search": "^2.0",
+        "bezhansalleh/filament-shield": "^4.2",
+        "caresome/filament-auth-designer": "^2.0",
+        "codeat3/blade-akar-icons": "^1.26",
+        "codeat3/blade-eos-icons": "^1.16",
+        "craft-forge/filament-language-switcher": "^1.2",
         "filament/filament": "~4.0",
+        "filament/spatie-laravel-media-library-plugin": "^4.11",
+        "jeffersongoncalves/filament-logo": "^2.0",
         "jeffgreco13/filament-breezy": "^3.0",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/tinker": "^2.10.1",
+        "mallardduck/blade-lucide-icons": "^1.26",
+        "outhebox/blade-flags": "^1.6",
+        "owenvoke/blade-fontawesome": "^3.2",
+        "postare/blade-mdi": "^1.1",
+        "secondnetwork/blade-tabler-icons": "^3.44",
+        "spatie/laravel-translatable": "^6.12",
+        "tapp/filament-footer": "^1.0",
+        "tapp/filament-progress-bar-column": "^1.0",
+        "wezlo/filament-modal-notifications": "^1.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -30,7 +47,10 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/Helpers/storage_helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

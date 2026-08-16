@@ -1,4 +1,8 @@
 *
 !private/
 !public/
+!assets/
+!assets/**
+!json_data/
+!json_data/**
 !.gitignore

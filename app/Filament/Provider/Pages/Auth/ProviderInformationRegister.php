@@ -2,25 +2,35 @@
 
 namespace App\Filament\Provider\Pages\Auth;
 
-use App\Enums\ProviderType;
+use App\Enums\LegalDocumentEnum;
+use App\Enums\ProviderTypeEnum;
+use App\Filament\Schemas\Components\PostcodeFieldSet;
+use App\Models\LegalDocument;
+use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Pages\Concerns;
+use Filament\Pages\Dashboard;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
+use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
-use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\Width;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
 use LogicException;
 
 class ProviderInformationRegister extends Page implements HasSchemas
@@ -30,6 +40,7 @@ class ProviderInformationRegister extends Page implements HasSchemas
     protected string $view = 'filament.provider.pages.auth.provider-information-register';
     protected static string $layout = 'filament-panels::components.layout.simple';
     protected static bool $shouldRegisterNavigation = false;
+    protected static ?string $slug = 'onboarding/pending-provider-information';
 
     public ?array $data = [];
 
@@ -49,49 +60,127 @@ class ProviderInformationRegister extends Page implements HasSchemas
         return $user;
     }
 
+    public function getTitle(): string|Htmlable
+    {
+        return __('pages.provider_information_register.title');
+    }
+
+    public function getSubheading(): string|Htmlable|null
+    {
+        return __('pages.provider_information_register.subheading');
+    }
+
     public function form(Schema $schema): Schema
     {
         return $schema
             ->components([
-                $this->getProviderTypeFormComponent(),
+                Text::make(new HtmlString(__('pages.provider_information_register.form_note')))
+                    ->columnSpanFull(),
+//                ...$this->getProviderTypeFormComponent(),
                 $this->getBusinessNameFormComponent(),
                 $this->getBusinessSsmFormComponent(),
-                ...$this->getBusinessAddressFormComponent(),
-
+                $this->getBusinessAddressFormComponent(),
+                $this->getPhoneFormComponent(),
+                $this->getFaxFormComponent(),
+                $this->getWebsiteFormComponent(),
+                $this->getTncAcceptanceComponent()
             ])
             ->columns(2)
-
             ->statePath('data');
     }
 
-    protected function getProviderTypeFormComponent(): Component
+    protected function getProviderTypeFormComponent(): array
     {
-        return Select::make('type')
-            ->options(ProviderType::class)
-            ->columnSpanFull();
+        return [
+            Select::make('type')
+                ->label('models.providers.type')
+                ->default(ProviderTypeEnum::INDIVIDUAL)
+                ->translateLabel()
+                ->options(ProviderTypeEnum::class)
+                ->live()
+                ->required()
+                ->columnSpanFull(),
+            Text::make(function (Get $get) {
+                /** @var ProviderTypeEnum $type */
+                $type = $get('type');
+                return $type?->getDescription();
+            })
+                ->color('info')
+                ->columnSpanFull()
+                ->visible(fn(Get $get) => $get('type') !== null)
+        ];
     }
 
     protected function getBusinessNameFormComponent(): Component
     {
-        return TextInput::make('business_name');
+        return TextInput::make('business_name')
+            ->label('models.providers.business_name')
+            ->placeholder('ABC Transport / Abu Bin Abdullah')
+            ->translateLabel()
+            ->required();
     }
 
     protected function getBusinessSsmFormComponent(): Component
     {
-        return TextInput::make('business_ssm');
+        return TextInput::make('ssm')
+            ->label('models.providers.ssm')
+            ->translateLabel()
+            ->placeholder('1234567-X')
+            ->required(fn(Get $get) => $get('type') !== null && $get('type') === ProviderTypeEnum::ORGANISATION);
     }
 
-    protected function getBusinessAddressFormComponent(): array
+    protected function getBusinessAddressFormComponent(): PostcodeFieldSet
     {
-        return [
-            Textarea::make('business_address')
-                ->placeholder(fn() => "Address line 1,\nAddress line 2,")
-                ->rows(3)
-                ->columnSpanFull(),
-            TextInput::make('business_address_postcode')
-                ->numeric(),
-            TextInput::make('business_address_city'),
-        ];
+        return PostcodeFieldSet::make()
+            ->prependSchema([
+                Textarea::make('address')
+                    ->label('models.providers.address')
+                    ->translateLabel()
+                    ->placeholder(fn() => __('pages.provider_information_register.form.address_placeholder'))
+                    ->rows(3)
+                    ->required()
+                    ->columnSpanFull(),
+            ])
+            ->configurePostcodeFieldsUsing(fn(TextInput $postcode_field) => $postcode_field->required())
+            ->configureCityFieldsUsing(fn(TextInput $city_field) => $city_field->required())
+            ->configureStateFieldsUsing(fn(Select $state_field) => $state_field->required())
+            ->label('models.providers.address')
+            ->translateLabel()
+            ->columnSpanFull();
+    }
+
+    public function getPhoneFormComponent()
+    {
+        return TextInput::make('phone')
+            ->label('models.providers.phone')
+            ->translateLabel()
+            ->default('+60')
+            ->required();
+    }
+
+    public function getFaxFormComponent()
+    {
+        return TextInput::make('fax')
+            ->label('models.providers.fax')
+            ->translateLabel()
+            ->default('+60');
+    }
+
+    public function getWebsiteFormComponent()
+    {
+        return TextInput::make('website')
+            ->label('models.providers.website')
+            ->translateLabel()
+            ->placeholder('https://mywebsite.com');
+    }
+
+    public function getTncAcceptanceComponent()
+    {
+        return Text::make(fn() => new HtmlString(__('pages.provider_information_register.form.tnc_acceptance', [
+            'terms_providers_link' => LegalDocumentEnum::TERMS_FOR_PROVIDER->getUrl(),
+            'terms_providers_title' => LegalDocumentEnum::TERMS_FOR_PROVIDER->getLabel()
+        ])))
+            ->columnSpanFull();
     }
 
     public function content(Schema $schema): Schema
@@ -109,8 +198,7 @@ class ProviderInformationRegister extends Page implements HasSchemas
             ->livewireSubmitHandler('save')
             ->footer([
                 Actions::make($this->getFormActions())
-                    ->alignment(Alignment::Right)
-//                    ->fullWidth(false)
+                    ->fullWidth()
                     ->key('form-actions'),
             ]);
     }
@@ -119,7 +207,8 @@ class ProviderInformationRegister extends Page implements HasSchemas
     {
         return [
             Action::make('save')
-                ->label('Save')
+                ->label('general.continue')
+                ->translateLabel()
                 ->submit('save')
         ];
     }
@@ -128,11 +217,35 @@ class ProviderInformationRegister extends Page implements HasSchemas
     {
         $data = $this->form->getState();
 
-        dd($data);
+        $provider = $this->wrapInDatabaseTransaction(function () use ($data): Model {
+            $data['type'] = ProviderTypeEnum::INDIVIDUAL;
+            $data['fax'] = trim($data['fax']) === '+60' ? null : $data['fax'];
+            $data['tnc_accepted'] = true;
+
+            $tnc = LegalDocument::query()->firstWhere('name', LegalDocumentEnum::TERMS_FOR_PROVIDER);
+            $data['legal_document_id'] = $tnc->getKey();
+
+
+            /** @var User $user */
+            $user = filament()->auth()->user();
+
+            return $user->provider()->create($data);
+        });
+
+        Notification::make('saved_provider_information')
+            ->title(fn() => __('pages.provider_information_register.notification.title'))
+            ->body(fn() => __('pages.provider_information_register.notification.body'))
+            ->icon(Heroicon::DocumentCheck)
+            ->success()
+            ->send();
+
+        $this->redirect(Dashboard::getUrl(panel: filament()->getCurrentPanel()->getId()));
+
     }
 
     public static function canAccess(): bool
     {
+
         return Filament::auth()->user() !== null;
     }
 

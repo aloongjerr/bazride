@@ -1,0 +1,9 @@
+@import "../shared.css";
+
+@source '../../../../app/Filament/Guardian/**/*';
+
+@source '../../../../resources/views/filament/guardian/**/*';
+@source '../../../../resources/views/vendor/**/*';
+
+@source '../../../../vendor/jeffgreco13/filament-breezy/resources/**/*';
+@source '../../../../vendor/tapp/filament-progress-bar-column';

@@ -67,7 +67,7 @@ return [
     'super_admin' => [
         'enabled' => true,
         'name' => 'super_admin',
-        'define_via_gate' => false,
+        'define_via_gate' => true,
         'intercept_gate' => 'before',
     ],
 
@@ -84,7 +84,7 @@ return [
 
     'panel_user' => [
         'enabled' => true,
-        'name' => 'panel_user',
+        'name' => 'guardian',
     ],
 
     /*
@@ -122,8 +122,11 @@ return [
         'merge' => true,
         'generate' => true,
         'methods' => [
-            'viewAny', 'view', 'create', 'update', 'delete', 'restore',
-            'forceDelete', 'forceDeleteAny', 'restoreAny', 'reorder',
+            'viewAny', 'view', 'create', 'update',
+            'delete', 'deleteAny',
+//            'restore', 'restoreAny',
+//            'forceDelete', 'forceDeleteAny',
+//            'reorder',
         ],
         'single_parameter_methods' => [
             'viewAny',
@@ -172,6 +175,15 @@ return [
                 'update',
                 'delete',
             ],
+            \App\Filament\Resources\LegalDocuments\LegalDocumentResource::class => [
+                'viewAny',
+                'view',
+                'create',
+                'update',
+                'delete', 'deleteAny',
+                'restore', 'restoreAny',
+                'forceDelete', 'forceDeleteAny',
+            ],
         ],
         'exclude' => [
             //
@@ -195,6 +207,7 @@ return [
         'exclude' => [
             \Filament\Pages\Dashboard::class,
             \Jeffgreco13\FilamentBreezy\Pages\MyProfilePage::class,
+            \App\Filament\Provider\Pages\Auth\ProviderInformationRegister::class
         ],
     ],
 
@@ -243,14 +256,14 @@ return [
     */
 
     'discovery' => [
-        'discover_all_resources' => false,
-        'discover_all_widgets' => false,
-        'discover_all_pages' => false,
+        'discover_all_resources' => true,
+        'discover_all_widgets' => true,
+        'discover_all_pages' => true,
     ],
 
     /*
     |--------------------------------------------------------------------------
-    | Role Policy
+    | RoleEnum Policy
     |--------------------------------------------------------------------------
     |
     | Shield can automatically register a policy for role management itself.
