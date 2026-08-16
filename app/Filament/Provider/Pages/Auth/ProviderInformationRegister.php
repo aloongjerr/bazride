@@ -3,8 +3,9 @@
 namespace App\Filament\Provider\Pages\Auth;
 
 use App\Enums\LegalDocumentEnum;
-use App\Enums\MalaysiaStateEnum;
 use App\Enums\ProviderTypeEnum;
+use App\Filament\Schemas\Components\PostcodeFieldSet;
+use App\Models\LegalDocument;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -19,22 +20,16 @@ use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
-use Filament\Schemas\Components\FusedGroup;
-use Filament\Schemas\Components\RenderHook;
 use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;
-use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
-use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
-use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\HtmlString;
 use LogicException;
 
@@ -84,7 +79,7 @@ class ProviderInformationRegister extends Page implements HasSchemas
 //                ...$this->getProviderTypeFormComponent(),
                 $this->getBusinessNameFormComponent(),
                 $this->getBusinessSsmFormComponent(),
-                ...$this->getBusinessAddressFormComponent(),
+                $this->getBusinessAddressFormComponent(),
                 $this->getPhoneFormComponent(),
                 $this->getFaxFormComponent(),
                 $this->getWebsiteFormComponent(),
@@ -134,10 +129,10 @@ class ProviderInformationRegister extends Page implements HasSchemas
             ->required(fn(Get $get) => $get('type') !== null && $get('type') === ProviderTypeEnum::ORGANISATION);
     }
 
-    protected function getBusinessAddressFormComponent(): array
+    protected function getBusinessAddressFormComponent(): PostcodeFieldSet
     {
-        return [
-            FusedGroup::make([
+        return PostcodeFieldSet::make()
+            ->prependSchema([
                 Textarea::make('address')
                     ->label('models.providers.address')
                     ->translateLabel()
@@ -145,44 +140,13 @@ class ProviderInformationRegister extends Page implements HasSchemas
                     ->rows(3)
                     ->required()
                     ->columnSpanFull(),
-                TextInput::make('postcode')
-                    ->label('models.providers.postcode')
-                    ->translateLabel()
-                    ->placeholder(__('models.providers.postcode'))
-                    ->numeric()
-                    ->length(5)
-                    ->live(true)
-                    ->afterStateUpdated(function (Set $set, ?string $state) {
-                        $response = collect(Http::get(route('bazride.api.postcode', ['postcode' => $state]))->json());
-
-                        if ($response->count() > 0) {
-                            $set('city', $response->get('city'));
-                            $set('state', $response->get('state'));
-                        } else {
-                            $set('city', '');
-                            $set('state', '');
-                        }
-                    })
-                    ->required(),
-                TextInput::make('city')
-                    ->label('models.providers.city')
-                    ->translateLabel()
-                    ->placeholder(__('models.providers.city'))
-                    ->required(),
-                Select::make('state')
-                    ->label('models.providers.state')
-                    ->translateLabel()
-                    ->options(MalaysiaStateEnum::class)
-                    ->placeholder(__('models.providers.state'))
-                    ->required()
-                    ->columnSpanFull(),
             ])
-                ->columns(2)
-                ->label('models.providers.address')
-                ->translateLabel()
-                ->columnSpanFull()
-
-        ];
+            ->configurePostcodeFieldsUsing(fn(TextInput $postcode_field) => $postcode_field->required())
+            ->configureCityFieldsUsing(fn(TextInput $city_field) => $city_field->required())
+            ->configureStateFieldsUsing(fn(Select $state_field) => $state_field->required())
+            ->label('models.providers.address')
+            ->translateLabel()
+            ->columnSpanFull();
     }
 
     public function getPhoneFormComponent()
@@ -255,8 +219,12 @@ class ProviderInformationRegister extends Page implements HasSchemas
 
         $provider = $this->wrapInDatabaseTransaction(function () use ($data): Model {
             $data['type'] = ProviderTypeEnum::INDIVIDUAL;
-            $data['fax'] = $data['fax'] === '+60' ? null : $data['fax'];
+            $data['fax'] = trim($data['fax']) === '+60' ? null : $data['fax'];
             $data['tnc_accepted'] = true;
+
+            $tnc = LegalDocument::query()->firstWhere('name', LegalDocumentEnum::TERMS_FOR_PROVIDER);
+            $data['legal_document_id'] = $tnc->getKey();
+
 
             /** @var User $user */
             $user = filament()->auth()->user();

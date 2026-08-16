@@ -1,6 +1,6 @@
 <div @class([
     'filament-footer w-full text-center py-4',
-    'text-center py-4 z-50 relative -mt-13' => config('filament-footer.position') === 'bottom',
+    'text-center py-4 z-30 relative -mt-13' => config('filament-footer.position') === 'bottom',
 //    'fixed bottom-0 left-0 right-0 z-50' => config('filament-footer.position') === 'bottom',
     config('filament-footer.css_classes', '') => config('filament-footer.css_classes'),
 ])>

@@ -4,7 +4,12 @@ namespace App\Providers;
 
 use AbdulmajeedJamaan\FilamentTranslatableTabs\TranslatableTabs;
 use App\Enums\LocaleEnum;
+use Filament\Actions\Action;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Livewire\Notifications;
+use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\VerticalAlignment;
 use Filament\Support\Facades\FilamentView;
@@ -13,6 +18,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
+use Tapp\FilamentProgressBarColumn\Tables\Columns\ProgressBarColumn;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,11 +39,11 @@ class AppServiceProvider extends ServiceProvider
         $this->bootTranslatableTabs();
     }
 
-    protected function bootTranslatableTabs():void
+    protected function bootTranslatableTabs(): void
     {
         TranslatableTabs::configureUsing(function (TranslatableTabs $component) {
-           $component->locales(fn() => array_column(LocaleEnum::cases(), 'value'))
-           ->localesLabels(fn() => collect(LocaleEnum::cases())->mapWithKeys(fn(LocaleEnum $locale) => [$locale->value => $locale->getLabel()]));
+            $component->locales(fn() => array_column(LocaleEnum::cases(), 'value'))
+                ->localesLabels(fn() => collect(LocaleEnum::cases())->mapWithKeys(fn(LocaleEnum $locale) => [$locale->value => $locale->getLabel()]));
         });
     }
 
@@ -52,7 +58,7 @@ class AppServiceProvider extends ServiceProvider
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::HEAD_END,
-            fn (): View => view('extra.favicons', ['storage' => $storage])
+            fn(): View => view('extra.favicons', ['storage' => $storage])
         );
     }
 
@@ -65,6 +71,21 @@ class AppServiceProvider extends ServiceProvider
 
     private function registerDefaultFilamentComponents(): void
     {
+        TextInput::configureUsing(function (TextInput $component) {
+            $component->trim();
+        });
+
+        EditAction::configureUsing(function (EditAction $component) {
+            $component->color('info');
+        });
+
+        ProgressBarColumn::configureUsing(function(ProgressBarColumn $component) {
+            $component
+                ->dangerColor(Color::Rose[600])
+                ->warningColor(Color::Amber[600])
+                ->successColor(Color::Green[600]);
+        });
+
         Notifications::alignment(Alignment::End);
         Notifications::verticalAlignment(VerticalAlignment::End);
 

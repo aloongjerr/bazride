@@ -2,9 +2,10 @@
 
 namespace App\Providers\Filament;
 
+use App\Enums\NavigationGroupProvider;
 use App\Facades\Bazride;
 use App\Filament\Provider\Pages\Auth\ProviderRegister;
-use App\Http\Middleware\Provider\PendingInformation;
+use App\Http\Middleware\Provider\PendingProviderInformation;
 use App\Http\Middleware\Provider\PendingTncAcceptance;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
@@ -29,6 +30,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
+use Wezlo\FilamentModalNotifications\FilamentModalNotificationsPlugin;
 
 class ProviderPanelProvider extends PanelProvider
 {
@@ -42,8 +44,8 @@ class ProviderPanelProvider extends PanelProvider
             ->path('')
             ->viteTheme('resources/css/filament/provider/theme.css')
             ->font('Poppins')
-            ->brandLogo(Storage::disk('assets')->url('logo/logo-light.png'))
-            ->darkModeBrandLogo(Storage::disk('assets')->url('logo/logo-dark.png'))
+            ->brandLogo(storage_assets()->url('logo/logo-light.png'))
+            ->darkModeBrandLogo(storage_assets()->url('logo/logo-dark.png'))
             ->brandLogoHeight('2rem')
             ->authGuard('web')
             ->login()
@@ -81,7 +83,7 @@ class ProviderPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-                PendingInformation::class,
+                PendingProviderInformation::class,
             ])
             ->plugins([
                 FilamentLanguageSwitcherPlugin::make()
@@ -93,24 +95,28 @@ class ProviderPanelProvider extends PanelProvider
                 AuthDesignerPlugin::make()
 //                    TODO: Should fetch media from setting.
                     ->defaults(fn(AuthPageConfig $config) => $config
-                        ->media(Storage::disk('public')->url('temp/provider-login.jpg'), 'BazRide.com')
+                        ->media(storage_public()->url('temp/provider-login.jpg'), 'BazRide.com')
                         ->mediaPosition(MediaPosition::Cover)
-                        ->blur(6))
+                        ->blur(6)
+                    )
                     ->login()
                     ->registration(fn(AuthPageConfig $config) => $config
                         ->usingPage(ProviderRegister::class))
                     ->passwordReset()
                     ->emailVerification()
                     ->themeToggle(),
-                FilamentShieldPlugin::make(),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)
                         slug: 'profile' // Sets the slug for the profile page (default = 'my-profile')
                     )
                     ->enableTwoFactorAuthentication()
-                    ->enableBrowserSessions()
+                    ->enableBrowserSessions(),
+                FilamentModalNotificationsPlugin::make(),
             ])
+            ->topNavigation()
+            ->resourceCreatePageRedirect('index')
+            ->databaseTransactions()
             ->unsavedChangesAlerts();
     }
 }

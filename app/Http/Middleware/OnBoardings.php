@@ -16,7 +16,7 @@ class OnBoardings
 {
     public SessionGuard $authGuard;
     public User|Authenticatable $user;
-    public Panel$currentPanel;
+    public Panel $currentPanel;
 
     public function handle(Request $request, Closure $next)
     {

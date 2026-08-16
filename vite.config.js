@@ -10,6 +10,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/filament/nakhoda/theme.css',
                 'resources/css/filament/provider/theme.css',
+                'resources/css/filament/guardian/theme.css',
             ],
             refresh: true,
         }),

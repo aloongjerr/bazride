@@ -4,11 +4,11 @@ return [
 
     'single' => [
 
-        'label' => 'Cipta :label',
+        'label' => 'Tambah :label',
 
         'modal' => [
 
-            'heading' => 'Cipta :label',
+            'heading' => 'Tambah :label',
 
             'actions' => [
 

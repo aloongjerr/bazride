@@ -1,0 +1,37 @@
+@import '../../../vendor/filament/filament/resources/css/theme.css';
+
+.fi-main {
+    @apply pb-8;
+}
+
+.index-table {
+    .fi-ta-record-content-ctn {
+        .fi-ta-actions {
+            @apply absolute right-0 md:relative;
+        }
+    }
+}
+
+.heading-icon {
+    @apply h-8 w-8 mr-2;
+}
+
+.logo-before {
+    @apply py-3!;
+}
+
+.fi-sc-tabs {
+    &.compact {
+        .fi-sc-tabs-tab {
+            @apply p-4;
+        }
+    }
+}
+
+.flag-icon-switcher {
+    @apply w-8 h-8;
+}
+
+.filament-footer {
+    @apply z-1;
+}

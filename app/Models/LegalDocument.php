@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
 
@@ -18,7 +19,7 @@ class LegalDocument extends Model
 {
     use SoftDeletes, HasTranslations;
 
-    public $translatable = ['content'];
+    public array $translatable = ['content'];
     protected $fillable = [
         'name',
         'content',
@@ -31,5 +32,16 @@ class LegalDocument extends Model
             'name' => LegalDocumentEnum::class,
             'started_at' => 'datetime',
         ];
+    }
+
+    public function providers(): HasMany
+    {
+        return $this->hasMany(Guardian::class)
+            ->chaperone();
+    }
+    public function guardians(): HasMany
+    {
+        return $this->hasMany(Guardian::class)
+            ->chaperone();
     }
 }

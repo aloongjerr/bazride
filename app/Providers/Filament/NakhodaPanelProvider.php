@@ -26,6 +26,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
+use Wezlo\FilamentModalNotifications\FilamentModalNotificationsPlugin;
 
 class NakhodaPanelProvider extends PanelProvider
 {
@@ -80,7 +81,7 @@ class NakhodaPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentLanguageSwitcherPlugin::make()
-                    ->locales(function(): array {
+                    ->locales(function (): array {
                         return collect(LocaleEnum::cases())->map(fn(LocaleEnum $locale) => [
                             'code' => $locale->value,
                             'name' => $locale->getLabel(),
@@ -99,14 +100,32 @@ class NakhodaPanelProvider extends PanelProvider
                     ->emailVerification()
                     ->themeToggle(),
                 FilamentShieldPlugin::make()
-                    ->navigationSort(92),
+                    ->navigationSort(92)
+                    ->globallySearchable(false)
+                    ->gridColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                        'lg' => 3
+                    ])
+                    ->sectionColumnSpan(1)
+                    ->checkboxListColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                        'lg' => 4,
+                    ])
+                    ->resourceCheckboxListColumns([
+                        'default' => 1,
+                        'sm' => 2,
+                    ]),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)
                         slug: 'profile' // Sets the slug for the profile page (default = 'my-profile')
                     )
                     ->enableTwoFactorAuthentication()
-                    ->enableBrowserSessions()
+                    ->enableBrowserSessions(),
+                FilamentModalNotificationsPlugin::make(),
+
             ])
             ->unsavedChangesAlerts();
     }

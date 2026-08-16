@@ -18,9 +18,26 @@ return [
             'body' => 'Maklumat pengusaha berjaya disimpan.'
         ]
     ],
+    'guardian_information_register' => [
+        'title' => 'Maklumat Penjaga',
+        'subheading' => 'Butiran rasmi penjaga yang akan dipaparkan pada invois yang dikeluarkan oleh pengusaha',
+        'form_note' => 'Ruangan yang ditandakan dengan <span style="color:red;">*</span> adalah wajib diisi.',
+        'form' => [
+            'address_placeholder' => "Alamat baris 1,\nAlamat baris 2,",
+            'tnc_acceptance' => 'Dengan mengklik ‘Teruskan’, anda mengesahkan bahawa anda telah membaca, memahami, dan bersetuju dengan <a class="text-info" href=":terms_providers_link" target="_blank" title=":terms_providers_title">:terms_providers_title</a> kami.'
+        ],
+        'notification' => [
+            'title' => 'Disimpan',
+            'body' => 'Maklumat pengusaha berjaya disimpan.'
+        ]
+    ],
     'legal_documents' => [
         'terms_providers' => [
             'title' => 'Terms for Providers',
+            'subheading' => 'Terma Penggunaan Platform untuk Pengusaha Bas Sekolah',
+        ],
+        'terms_users' => [
+            'title' => 'Terms for Users',
             'subheading' => 'Terma Penggunaan Platform untuk Pengusaha Bas Sekolah',
         ],
     ]

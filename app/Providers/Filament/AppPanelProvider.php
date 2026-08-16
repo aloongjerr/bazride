@@ -28,7 +28,7 @@ class AppPanelProvider extends PanelProvider
         return $panel
             ->id('app')
             ->domain(Bazride::generateSubDomain())
-            ->path('')
+            ->path('/aa')
             ->font('Poppins')
             ->brandLogo(Storage::disk('assets')->url('logo/logo-light.png'))
             ->darkModeBrandLogo(Storage::disk('assets')->url('logo/logo-dark.png'))
@@ -44,7 +44,7 @@ class AppPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/App/Resources'), for: 'App\Filament\App\Resources')
             ->discoverPages(in: app_path('Filament/App/Pages'), for: 'App\Filament\App\Pages')
             ->pages([
-                Dashboard::class,
+//                Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/App/Widgets'), for: 'App\Filament\App\Widgets')
             ->widgets([

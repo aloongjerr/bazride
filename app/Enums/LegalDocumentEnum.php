@@ -2,6 +2,8 @@
 
 namespace App\Enums;
 
+use App\Filament\Resources\LegalDocuments\LegalDocumentResource;
+use Filament\Facades\Filament;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
@@ -38,12 +40,12 @@ enum LegalDocumentEnum: string implements HasLabel
 
     public function getLink(): string|Htmlable|null
     {
-        // TODO: Bind link url for legal document.
         return new HtmlString("<a href='{$this->getUrl()}' target='_blank'>{$this->getLabel()}</a>");
     }
 
     public function getUrl(): string
     {
+        //TODO: Replace url with real url path
         return match ($this) {
             self::TERMS_FOR_PROVIDER => '/terms/provider',
             self::TERMS_FOR_USERS => '/terms/user',
