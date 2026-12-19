@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\GenderEnum;
 use App\Enums\StudentIdentityTypeEnum;
 use App\Enums\StudentStatusEnum;
+use App\Traits\HasGuardianOwnership;
 use App\Traits\HasPostcodeOptionLabel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,7 +27,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  */
 class Student extends Model implements HasMedia
 {
-    use InteractsWithMedia;
+    use InteractsWithMedia, HasGuardianOwnership;
 
     protected $fillable = [
         'guardian_id',
@@ -45,11 +46,6 @@ class Student extends Model implements HasMedia
             'gender' => GenderEnum::class,
             'status' => StudentStatusEnum::class,
         ];
-    }
-
-    public function guardian(): BelongsTo
-    {
-        return $this->belongsTo(Guardian::class);
     }
 
     public function routeSubscriptions(): HasManyThrough

@@ -29,8 +29,7 @@ class RouteScheduleInfolist
                     ->label(__('models.route_schedules.session')),
                 TextEntry::make('vehicle.option_label')
                     ->label(__('models.vehicles.label'))
-                    ->html()
-                    ->url(fn(RouteSchedule $record) => VehicleResource::getUrl('view', ['record' => $record])),
+                    ->html(),
                 TextEntry::make('status')
                     ->iconColor(fn(RouteScheduleStatusEnum $state) => $state->getColor()),
                 Tabs::make()

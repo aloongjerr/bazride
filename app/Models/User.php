@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Traits\HasGuardianRole;
 use App\Traits\HasProviderRole;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -17,8 +18,12 @@ use Jeffgreco13\FilamentBreezy\Traits\TwoFactorAuthenticatable;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
- * @property Provider $provider
- * @property Guardian $guardian
+ * @property string $name
+ * @property string $email
+ * @property string|null $avatar_url
+ * @property bool $is_admin
+ * @property Provider|null $provider
+ * @property Guardian|null $guardian
  */
 class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerifyEmail
 {
@@ -34,6 +39,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
         'email',
         'avatar_url',
         'password',
+        'is_admin',
     ];
 
     /**
@@ -56,6 +62,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -69,10 +76,16 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, MustVerif
         $panelId = $panel->getId();
 
         return match ($panelId) {
-            'nakhoda' => $this->hasRole('super_admin'),
+            'nakhoda' => $this->is_admin,
             'provider' => $this->hasRole('provider'),
+            'guardian' => $this->hasRole('guardian'),
             default => true,
         };
     }
 
+    #[Scope]
+    protected function admins(Builder $query): Builder
+    {
+        return $query->where('is_admin', true);
+    }
 }

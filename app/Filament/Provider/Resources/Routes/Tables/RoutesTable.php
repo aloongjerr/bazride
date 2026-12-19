@@ -51,7 +51,7 @@ class RoutesTable
                     Stack::make([
                         TextColumn::make('location.name')
                             ->label(__('models.routes.location_id'))
-                            ->formatStateUsing(fn(string $state) => str($state)->lower()->ucwords())
+                            ->formatStateUsing(fn(string $state) => str($state)->headline())
                             ->weight(FontWeight::Bold)
                             ->searchable()
                             ->sortable(),
@@ -59,7 +59,7 @@ class RoutesTable
                         TextColumn::make('destination.name')
                             ->label(__('models.routes.destination_id'))
                             ->description(fn(Route $record) => new HtmlString("<small>{$record->destination->getFormatedPostcodeLabel()}</small>"))
-                            ->formatStateUsing(fn(string $state) => str($state)->lower()->ucwords())
+                            ->formatStateUsing(fn(string $state) => str($state)->headline())
                             ->weight(FontWeight::SemiBold)
                             ->searchable()
                             ->sortable()

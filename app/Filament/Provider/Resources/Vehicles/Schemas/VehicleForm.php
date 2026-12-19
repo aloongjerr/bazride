@@ -19,17 +19,20 @@ class VehicleForm
 
         return $schema
             ->components(static::getFormComponents())
-            ->columns(2);
+            ->columns([
+                'sm' => 2
+            ]);
     }
 
-    public static function getFormComponents():array
+    public static function getFormComponents(): array
     {
         return [
             TextInput::make('plate_no')
                 ->label('models.vehicles.plate_no')
                 ->translateLabel()
                 ->placeholder(fn() => __('models.vehicles.form.plate_number_placeholder'))
-                ->required(),
+                ->required()
+                ->columnSpanFull(),
             Select::make('type')
                 ->label('models.vehicles.type')
                 ->translateLabel()

@@ -2,8 +2,10 @@
 
 namespace App\Providers\Filament;
 
+use AloongJerr\Accounting\AccountingPlugin;
 use App\Enums\LocaleEnum;
 use App\Facades\Bazride;
+use App\Models\Role;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use CraftForge\FilamentLanguageSwitcher\FilamentLanguageSwitcherPlugin;
 use Filament\Http\Middleware\Authenticate;
@@ -23,6 +25,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
+use Waguilar\FilamentGuardian\FilamentGuardianPlugin;
 use Wezlo\FilamentModalNotifications\FilamentModalNotificationsPlugin;
 
 class NakhodaPanelProvider extends PanelProvider
@@ -86,24 +89,36 @@ class NakhodaPanelProvider extends PanelProvider
                         ])->toArray();
                     })
                     ->showOnAuthPages(),
-                FilamentShieldPlugin::make()
+//                FilamentShieldPlugin::make()
+//                    ->navigationSort(92)
+//                    ->globallySearchable(false)
+//                    ->gridColumns([
+//                        'default' => 1,
+//                        'sm' => 2,
+//                        'lg' => 3
+//                    ])
+//                    ->sectionColumnSpan(1)
+//                    ->checkboxListColumns([
+//                        'default' => 1,
+//                        'sm' => 2,
+//                        'lg' => 4,
+//                    ])
+//                    ->resourceCheckboxListColumns([
+//                        'default' => 1,
+//                        'sm' => 2,
+//                    ]),
+                FilamentGuardianPlugin::make()
+                    ->navigationIcon('heroicon-o-shield-check')
+                    ->activeNavigationIcon('heroicon-s-shield-check')
+                    ->navigationGroup(__('filament-shield::filament-shield.nav.group'))
                     ->navigationSort(92)
-                    ->globallySearchable(false)
-                    ->gridColumns([
-                        'default' => 1,
-                        'sm' => 2,
-                        'lg' => 3
+                    ->customTabIcon('eos-dashboard-customize')
+                    ->permissionCheckboxColumns([
+                        'md' => 2,
+                        'lg' => 4
                     ])
-                    ->sectionColumnSpan(1)
-                    ->checkboxListColumns([
-                        'default' => 1,
-                        'sm' => 2,
-                        'lg' => 4,
-                    ])
-                    ->resourceCheckboxListColumns([
-                        'default' => 1,
-                        'sm' => 2,
-                    ]),
+                    ->collapseResourceSections()
+                    ->registerNavigation(),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)
@@ -112,7 +127,7 @@ class NakhodaPanelProvider extends PanelProvider
                     ->enableTwoFactorAuthentication()
                     ->enableBrowserSessions(),
                 FilamentModalNotificationsPlugin::make(),
-
+//                AccountingPlugin::make()
             ])
             ->unsavedChangesAlerts();
     }

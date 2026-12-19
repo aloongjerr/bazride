@@ -8,6 +8,7 @@
     "require": {
         "php": "^8.3",
         "abdulmajeed-jamaan/filament-translatable-tabs": "^5.0",
+        "aloongjerr/accounting": "dev-main",
         "ashiqfardus/laravel-fuzzy-search": "^2.0",
         "bezhansalleh/filament-shield": "^4.2",
         "codeat3/blade-akar-icons": "^1.26",
@@ -28,11 +29,11 @@
         "spatie/laravel-translatable": "^6.12",
         "tapp/filament-footer": "^1.0",
         "tapp/filament-progress-bar-column": "^1.0",
+        "waguilar33/filament-guardian": "^1.10",
         "wezlo/filament-modal-notifications": "^1.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
-        "laravel/boost": "^1.8",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
         "laravel/sail": "^1.41",
@@ -79,8 +80,7 @@
             "@php artisan filament:upgrade"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
-            "@php artisan boost:update --ansi"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
@@ -108,6 +108,15 @@
             "php-http/discovery": true
         }
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../Packages/aloongjerr/*",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
     "minimum-stability": "stable",
     "prefer-stable": true
 }

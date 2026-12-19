@@ -22,6 +22,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
+use Waguilar\FilamentGuardian\FilamentGuardianPlugin;
 use Wezlo\FilamentModalNotifications\FilamentModalNotificationsPlugin;
 
 class GuardianPanelProvider extends PanelProvider
@@ -58,7 +59,7 @@ class GuardianPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Guardian/Widgets'), for: 'App\Filament\Guardian\Widgets')
             ->widgets([
-                AccountWidget::class,
+//                AccountWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -73,7 +74,7 @@ class GuardianPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-                PendingGuardianInformation::class
+//                PendingGuardianInformation::class
             ])
             ->plugins([
                 FilamentLanguageSwitcherPlugin::make()
@@ -82,6 +83,8 @@ class GuardianPanelProvider extends PanelProvider
                         ['code' => 'ms', 'name' => 'Bahasa Malaysia', 'flag' => 'my'],
                     ])
                     ->showOnAuthPages(),
+                FilamentGuardianPlugin::make()
+                    ->registerNavigation(false),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)

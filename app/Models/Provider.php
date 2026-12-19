@@ -11,14 +11,23 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property User $user
  * @property ProviderTypeEnum $type
+ * @property string $business_name
+ * @property string $ssm
  * @property integer $postcode
  * @property string $city
  * @property MalaysiaStateEnum $state
- * @property Collection $routes
+ * @property LegalDocument $legalDocument
+ * @property Collection<Route> $routes
+ * @property Collection<Location> $locations
+ * @property Collection<Vehicle> $vehicles
+ * @property Vehicle $vehicle
+ * @property Collection<RouteSchedule> $routeSchedules
+ * @property Collection<RouteSubscription> $routeSubscriptions
  */
 class Provider extends Model
 {
@@ -90,5 +99,16 @@ class Provider extends Model
     {
         return $this->hasMany(RouteSubscription::class)
             ->chaperone();
+    }
+
+    public function vehicles():HasMany
+    {
+        return $this->hasMany(Vehicle::class)
+            ->chaperone();
+    }
+
+    public function vehicle(): HasOne
+    {
+        return $this->hasOne(Vehicle::class);
     }
 }
