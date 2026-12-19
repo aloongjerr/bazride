@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
-use Illuminate\Foundation\Auth\User as AuthUser;
 use App\Models\LegalDocument;
 use Illuminate\Auth\Access\HandlesAuthorization;
+use Illuminate\Foundation\Auth\User as AuthUser;
 
 class LegalDocumentPolicy
 {
@@ -40,6 +40,26 @@ class LegalDocumentPolicy
     public function deleteAny(AuthUser $authUser): bool
     {
         return $authUser->can('DeleteAny:LegalDocument');
+    }
+
+    public function forceDelete(AuthUser $authUser, LegalDocument $legalDocument): bool
+    {
+        return $authUser->can('ForceDelete:LegalDocument');
+    }
+
+    public function forceDeleteAny(AuthUser $authUser): bool
+    {
+        return $authUser->can('ForceDeleteAny:LegalDocument');
+    }
+
+    public function restore(AuthUser $authUser, LegalDocument $legalDocument): bool
+    {
+        return $authUser->can('Restore:LegalDocument');
+    }
+
+    public function restoreAny(AuthUser $authUser): bool
+    {
+        return $authUser->can('RestoreAny:LegalDocument');
     }
 
 }

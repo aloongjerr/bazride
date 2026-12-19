@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Waguilar\FilamentGuardian\Actions\ManageUserPermissionsAction;
 
 class UsersTable
 {
@@ -37,7 +39,10 @@ class UsersTable
             ])
             ->recordActions([
                 ViewAction::make(),
-                EditAction::make(),
+                ActionGroup::make([
+                    EditAction::make(),
+                    ManageUserPermissionsAction::make()
+                ]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

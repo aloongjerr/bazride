@@ -2,10 +2,13 @@
 
 namespace App\Providers\Filament;
 
+use AloongJerr\Accounting\AccountingPlugin;
 use App\Facades\Bazride;
+use App\Filament\Provider\Pages\Auth\ProviderInformationRegister;
 use App\Filament\Provider\Pages\Auth\ProviderRegister;
 use App\Http\Middleware\Provider\PendingProviderInformation;
 use App\Http\Middleware\Provider\PendingTncAcceptance;
+use App\Models\Agency;
 use CraftForge\FilamentLanguageSwitcher\FilamentLanguageSwitcherPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -23,6 +26,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Jeffgreco13\FilamentBreezy\BreezyCore;
+use Waguilar\FilamentGuardian\FilamentGuardianPlugin;
 use Wezlo\FilamentModalNotifications\FilamentModalNotificationsPlugin;
 
 class ProviderPanelProvider extends PanelProvider
@@ -58,6 +62,7 @@ class ProviderPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Provider/Pages'), for: 'App\Filament\Provider\Pages')
             ->pages([
                 Dashboard::class,
+                ProviderInformationRegister::class
             ])
             ->discoverWidgets(in: app_path('Filament/Provider/Widgets'), for: 'App\Filament\Provider\Widgets')
             ->widgets([
@@ -85,6 +90,8 @@ class ProviderPanelProvider extends PanelProvider
                         ['code' => 'ms', 'name' => 'Bahasa Malaysia', 'flag' => 'my'],
                     ])
                     ->showOnAuthPages(),
+                FilamentGuardianPlugin::make()
+                    ->registerNavigation(false),
                 BreezyCore::make()
                     ->myProfile(
                         hasAvatars: true, // Enables the avatar upload form component (default = false)
@@ -93,6 +100,7 @@ class ProviderPanelProvider extends PanelProvider
                     ->enableTwoFactorAuthentication()
                     ->enableBrowserSessions(),
                 FilamentModalNotificationsPlugin::make(),
+                AccountingPlugin::make(),
             ])
             ->topNavigation()
             ->resourceCreatePageRedirect('index')

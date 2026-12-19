@@ -17,6 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
+use Waguilar\FilamentGuardian\Concerns\HasResourcePolicy;
 
 class ChildResource extends StudentResource
 {
@@ -78,6 +79,6 @@ class ChildResource extends StudentResource
         $user = Filament::auth()->user();
 
         return parent::getEloquentQuery()
-            ->whereBelongsTo($user->guardian);
+            ->whereBelongsTo($user->guardian, 'guardian');
     }
 }

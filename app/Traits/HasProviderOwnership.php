@@ -25,7 +25,7 @@ trait HasProviderOwnership
              */
             $user = Filament::auth()->user();
 
-            $provider_id = $user->provider->getKey();
+            $provider_id = $user?->provider?->getKey();
         }
 
         $query->where('provider_id', $provider_id);
