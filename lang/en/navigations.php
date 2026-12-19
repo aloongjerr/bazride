@@ -13,6 +13,9 @@ return [
         ],
         'provider' => [
             'operations' => 'Operations'
+        ],
+        'nakhoda' => [
+            'providers' => 'Providers'
         ]
     ]
 ];

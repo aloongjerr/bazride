@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property integer $seat_capacity
  * @property string $option_label
  * @property VehicleStatusEnum $status
+ * @property Provider $provider
  */
 class Vehicle extends Model
 {
@@ -49,15 +50,20 @@ class Vehicle extends Model
         ];
     }
 
-    public function provider(): BelongsTo
-    {
-        return $this->belongsTo(Provider::class);
-    }
-
     #[Scope]
-    public function isActive(Builder $query)
+    public function active(Builder $query)
     {
         return $query->where('status', VehicleStatusEnum::ACTIVE);
+    }
+    #[Scope]
+    public function unavailable(Builder $query)
+    {
+        return $query->where('status', VehicleStatusEnum::UNAVAILABLE);
+    }
+    #[Scope]
+    public function maintenance(Builder $query)
+    {
+        return $query->where('status', VehicleStatusEnum::MAINTENANCE);
     }
 
     protected function optionLabel(): Attribute

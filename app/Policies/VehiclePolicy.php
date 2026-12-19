@@ -2,12 +2,16 @@
 
 namespace App\Policies;
 
+use App\Models\User;
 use App\Models\Vehicle;
+use App\Traits\Policy\HasProviderAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
 
 class VehiclePolicy
 {
+    use HasProviderAuthorization;
+
     public function viewAny(AuthUser $authUser): bool
     {
         return $authUser->can('ViewAny:Vehicle');
@@ -15,7 +19,7 @@ class VehiclePolicy
 
     public function view(AuthUser $authUser, Vehicle $vehicle): bool
     {
-        return $authUser->can('View:Vehicle');
+        return $this->authorizedProvider('View:Vehicle', $authUser, $vehicle);
     }
 
     public function create(AuthUser $authUser): bool
@@ -25,12 +29,12 @@ class VehiclePolicy
 
     public function update(AuthUser $authUser, Vehicle $vehicle): bool
     {
-        return $authUser->can('Update:Vehicle');
+        return $this->authorizedProvider('Update:Vehicle', $authUser, $vehicle);
     }
 
     public function delete(AuthUser $authUser, Vehicle $vehicle): bool
     {
-        return $authUser->can('Delete:Vehicle');
+        return $this->authorizedProvider('Delete:Vehicle', $authUser, $vehicle);
     }
 
     public function deleteAny(AuthUser $authUser): bool

@@ -37,7 +37,7 @@ class RouteScheduleForm
                     ->disabledOn('manage'),
                 Select::make('vehicle_id')
                     ->relationship('vehicle', 'plate_no', function (Builder $query) {
-                        $query->isActive();
+                        $query->active();
                     })
                     ->getOptionLabelFromRecordUsing(fn(Vehicle $record) => $record->option_label)
                     ->createOptionForm(VehicleForm::getFormComponents())

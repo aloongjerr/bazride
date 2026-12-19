@@ -6,6 +6,7 @@ use App\Enums\VehicleStatusEnum;
 use App\Filament\Actions\TableActionGroup;
 use App\Models\Vehicle;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -55,7 +56,7 @@ class VehiclesTable
                                 ->send();
                         }),
                 ])
-                ->from('sm'),
+                    ->from('sm'),
             ])
             ->filters([
                 //
@@ -63,12 +64,8 @@ class VehiclesTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
+                DeleteAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ])
-            ->modifyQueryUsing(fn(Builder $query) => $query->ownedByProvider());
+            ->toolbarActions([]);
     }
 }

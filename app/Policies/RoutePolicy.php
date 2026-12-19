@@ -6,13 +6,14 @@ namespace App\Policies;
 
 use App\Enums\RoleEnum;
 use App\Models\User;
+use App\Traits\Policy\HasProviderAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 use App\Models\Route;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class RoutePolicy
 {
-    use HandlesAuthorization;
+    use HandlesAuthorization, HasProviderAuthorization;
 
     /**
      * @param User $authUser
@@ -25,7 +26,7 @@ class RoutePolicy
 
     public function view(AuthUser $authUser, Route $route): bool
     {
-        return $authUser->can('View:Route');
+        return $this->authorizedProvider('View:Route', $authUser, $route);
     }
 
     public function create(AuthUser $authUser): bool
@@ -35,12 +36,12 @@ class RoutePolicy
 
     public function update(AuthUser $authUser, Route $route): bool
     {
-        return $authUser->can('Update:Route');
+        return $this->authorizedProvider('Update:Route', $authUser, $route);
     }
 
     public function delete(AuthUser $authUser, Route $route): bool
     {
-        return $authUser->can('Delete:Route');
+        return $this->authorizedProvider('Delete:Route', $authUser, $route);
     }
 
     public function deleteAny(AuthUser $authUser): bool

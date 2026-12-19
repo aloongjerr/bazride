@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Providers;
 
+use App\Enums\NavigationGroupNakhoda;
 use App\Filament\Resources\Providers\Pages\CreateProvider;
 use App\Filament\Resources\Providers\Pages\EditProvider;
 use App\Filament\Resources\Providers\Pages\ListProviders;
@@ -20,9 +21,14 @@ use UnitEnum;
 class ProviderResource extends Resource
 {
     protected static ?string $model = Provider::class;
-    protected static string|BackedEnum|null $navigationIcon = 'mdi-bus-multiple';
+    protected static string|BackedEnum|null $navigationIcon = 'eos-business';
     protected static ?string $recordTitleAttribute = 'business_name';
     protected static ?int $navigationSort = 61;
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return NavigationGroupNakhoda::Providers;
+    }
 
     public static function getModelLabel(): string
     {
@@ -34,10 +40,6 @@ class ProviderResource extends Resource
         return __('models.providers.label_plural');
     }
 
-    public static function getNavigationGroup(): string|UnitEnum|null
-    {
-        return __('navigations.groups.services');
-    }
 
     public static function form(Schema $schema): Schema
     {
