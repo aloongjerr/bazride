@@ -1,0 +1,34 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-iN_wBMWT.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/filament/guardian/theme.css": {
+    "file": "assets/theme-CuBW9Xzm.css",
+    "src": "resources/css/filament/guardian/theme.css"
+  },
+  "resources/css/filament/nakhoda/theme.css": {
+    "file": "assets/theme-B9elVsnT.css",
+    "src": "resources/css/filament/nakhoda/theme.css"
+  },
+  "resources/css/filament/provider/theme.css": {
+    "file": "assets/theme-DMfEWY0u.css",
+    "src": "resources/css/filament/provider/theme.css",
+    "isEntry": true,
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BRb90cA6.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
