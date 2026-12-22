@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedInteger('seat_capacity');
             $table->unsignedInteger('used_capacity')->default(0);
 
-            $table->unsignedInteger('available_capacity')->storedAs('seat_capacity - used_capacity');
+            $table->integer('available_capacity')->storedAs('seat_capacity - used_capacity');
             $table->timestamps();
 
             $table->unique(['route_schedule_segment_id','vehicle_id'],'unique_route_schedule_segment_vehicle_capacity');
