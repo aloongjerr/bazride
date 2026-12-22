@@ -8,7 +8,6 @@
     "require": {
         "php": "^8.3",
         "abdulmajeed-jamaan/filament-translatable-tabs": "^5.0",
-        "aloongjerr/accounting": "dev-main",
         "ashiqfardus/laravel-fuzzy-search": "^2.0",
         "bezhansalleh/filament-shield": "^4.2",
         "codeat3/blade-akar-icons": "^1.26",
