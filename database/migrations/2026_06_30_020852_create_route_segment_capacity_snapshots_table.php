@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('route_schedule_segment_id')->constrained(indexName: 'route_schedule_segment_capacity_snapshot')->cascadeOnUpdate()->cascadeOnDelete();
             $table->foreignId('vehicle_id')->index()->constrained()->cascadeOnUpdate()->cascadeOnDelete();
-            $table->unsignedInteger('seat_capacity');
+            $table->unsignedInteger('seat_capacity')->default(0);
             $table->unsignedInteger('used_capacity')->default(0);
 
-            $table->integer('available_capacity')->storedAs('seat_capacity - used_capacity');
+            $table->integer('available_capacity')->storedAs('CAST(seat_capacity AS SIGNED) - CAST(used_capacity AS SIGNED)');
             $table->timestamps();
 
             $table->unique(['route_schedule_segment_id','vehicle_id'],'unique_route_schedule_segment_vehicle_capacity');
