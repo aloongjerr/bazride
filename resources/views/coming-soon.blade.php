@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta property="og:type" content="website">
     <meta property="og:title" content="BazRide — Akan Datang">
-    <meta property="og:description" content="Pengangkutan sekolah, lebih mudah &amp; selamat.">
+    <meta property="og:description" content="Pengangkutan sekolah, lebih teratur &amp; dipercayai.">
     <meta property="og:url" content="{{ url('/') }}">
 
     <link rel="apple-touch-icon" sizes="180x180" href="{{ storage_assets()->url('/favicons/apple-touch-icon.png') }}">
