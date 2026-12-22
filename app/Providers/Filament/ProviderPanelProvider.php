@@ -100,7 +100,7 @@ class ProviderPanelProvider extends PanelProvider
                     ->enableTwoFactorAuthentication()
                     ->enableBrowserSessions(),
                 FilamentModalNotificationsPlugin::make(),
-                AccountingPlugin::make(),
+//                AccountingPlugin::make(),
             ])
             ->topNavigation()
             ->resourceCreatePageRedirect('index')
